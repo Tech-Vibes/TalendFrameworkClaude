@@ -1,0 +1,13 @@
+{
+  "_README": "Copy to metadata/env/prod.json to activate the 'prod' environment (TALEND_ENV=prod or --env prod). Any key here overrides metadata/framework.json for prod only.",
+
+  "studio_install": "D:/Talend-Studio-prod",
+  "workspace_project": "TalendCloud-PROD/TALENDCLOUD",
+  "deploy_subfolder": "prod",
+  "connections_file": "db_connections.prod.json",
+
+  "_context": "Context property files are owned externally; point the framework at them. Use context_dir for all three together, OR per-file overrides (e.g. admin keeps connections on a share, dev keeps runtime locally).",
+  "context_dir": "//config-share/talend/prod",
+  "connections_context_file": "//config-share/talend/prod/connections_context.properties",
+  "runtime_context_file": "D:/dev/runtime_context.properties"
+}

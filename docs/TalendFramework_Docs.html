@@ -1,0 +1,1299 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>TalendFramework — Documentation</title><style>
+body{font:13px/1.5 'Segoe UI',system-ui,sans-serif;color:#1f2430;max-width:60em;margin:1.5em auto;padding:0 1.2em}
+h1{font-size:1.7em;border-bottom:2px solid #4a6fa5;padding-bottom:.2em;color:#2c3e57;margin-top:1.4em}
+h2{font-size:1.3em;color:#2c3e57;border-bottom:1px solid #dde3ea;padding-bottom:.15em;margin-top:1.6em}
+h3{font-size:1.08em;color:#3a4a63}
+code{background:#f1f3f6;padding:.1em .35em;border-radius:3px;font-family:Consolas,monospace;font-size:.92em}
+pre{background:#f6f8fa;border:1px solid #e1e6eb;border-radius:6px;padding:.8em;overflow:auto;font-size:.86em}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92em}
+th,td{border:1px solid #d7dde4;padding:.4em .6em;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+tr:nth-child(even){background:#fafbfc}
+a{color:#3157a8;text-decoration:none}
+.diagram{margin:1.2em 0;text-align:center}
+.diagram svg{max-width:100%;height:auto}
+.note{color:#667;font-style:italic}
+hr{border:none;border-top:2px solid #e1e6eb;margin:2.5em 0}
+</style>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true});</script>
+</head><body>
+<h1>TalendFramework — Documentation</h1>
+<p class="note">Generated from the markdown in <code>docs/</code>. Inline diagrams render offline; Mermaid blocks render with internet.</p>
+<h2>Architecture diagrams</h2><h3>Framework ↔ Talend jobs</h3><div class="diagram"><svg width="100%" viewBox="0 0 680 360" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>How TalendFramework links to Talend jobs</title>
+<desc>Left-to-right pipeline: developer config and runtime values feed the Python framework (catalog, generator, deploy), which emits .item/.properties (the seam) that Talend loads into its workspace, builds, and runs on Autosys or TAC.</desc>
+<style>
+  .h{font:600 13px system-ui,sans-serif;fill:#222}
+  .t{font:500 11.5px system-ui,sans-serif;fill:#1f2937}
+  .s{font:10px system-ui,sans-serif;fill:#5b6573}
+  .lane{fill:none;stroke:#cfd6df;stroke-width:1}
+  .cap{font:600 11px system-ui,sans-serif;fill:#54607a}
+  .gray{fill:#e9edf2;stroke:#c2cad6}
+  .blue{fill:#dde8fb;stroke:#a3c0ea}
+  .green{fill:#daefe0;stroke:#9bd0ab}
+</style>
+<text x="40" y="30" class="h">From config to a running Talend job</text>
+<rect x="40" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="125" y="78" text-anchor="middle" class="cap">DEVELOPER · config</text>
+<rect x="55" y="92" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="114" text-anchor="middle" class="t">Job config</text>
+<text x="125" y="129" text-anchor="middle" class="s">metadata/jobs/*.json</text>
+<rect x="55" y="150" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="172" text-anchor="middle" class="t">DB connections</text>
+<text x="125" y="187" text-anchor="middle" class="s">db_connections.json</text>
+<rect x="55" y="208" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="230" text-anchor="middle" class="t">context.properties</text>
+<text x="125" y="245" text-anchor="middle" class="s">runtime values</text>
+<rect x="255" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="340" y="78" text-anchor="middle" class="cap">FRAMEWORK · Python</text>
+<rect x="270" y="92" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="114" text-anchor="middle" class="t">Component catalog</text>
+<text x="340" y="129" text-anchor="middle" class="s">from Talend install</text>
+<rect x="270" y="150" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="172" text-anchor="middle" class="t">Generate + build</text>
+<text x="340" y="187" text-anchor="middle" class="s">job_builder</text>
+<rect x="270" y="208" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="230" text-anchor="middle" class="t">Deploy</text>
+<text x="340" y="245" text-anchor="middle" class="s">to workspace</text>
+<rect x="470" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="555" y="78" text-anchor="middle" class="cap">TALEND · runtime</text>
+<rect x="485" y="92" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="114" text-anchor="middle" class="t">Workspace /demo</text>
+<text x="555" y="129" text-anchor="middle" class="s">Studio repository</text>
+<rect x="485" y="150" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="172" text-anchor="middle" class="t">Build Job</text>
+<text x="555" y="187" text-anchor="middle" class="s">standalone artifact</text>
+<rect x="485" y="208" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="230" text-anchor="middle" class="t">Run</text>
+<text x="555" y="245" text-anchor="middle" class="s">Autosys / TAC</text>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7a8aa0"/></marker></defs>
+<line x1="210" y1="173" x2="252" y2="173" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="425" y1="173" x2="467" y2="173" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="446" y="148" text-anchor="middle" class="s" fill="#5566aa">the seam</text>
+<text x="446" y="160" text-anchor="middle" class="s" fill="#5566aa">.item / .properties</text>
+<path d="M125 254 L125 330 L555 330 L555 256" fill="none" stroke="#8aa07a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="340" y="346" text-anchor="middle" class="s">context.properties loaded at run time (overridable: --context_param / JVM env)</text>
+</svg>
+</div><h3>A generated job at runtime</h3><div class="diagram"><svg width="100%" viewBox="0 0 680 350" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Anatomy of a generated Talend job at runtime</title>
+<desc>Three phases run in order: prejob loads context.properties and stamps begin stats; the generated data flow reads a source, optionally transforms via tMap/lookups, and writes the target; on success End_Stats computes counts and duration, the S3 push runs, and a reconciliation gate fails the job with a non-zero exit if rejects exceed the threshold.</desc>
+<style>
+  .h{font:600 13px system-ui,sans-serif;fill:#222}
+  .t{font:500 11.5px system-ui,sans-serif;fill:#1f2937}
+  .s{font:10px system-ui,sans-serif;fill:#5b6573}
+  .lane{fill:none;stroke:#cfd6df;stroke-width:1}
+  .cap{font:600 11px system-ui,sans-serif;fill:#54607a}
+  .blue{fill:#dde8fb;stroke:#a3c0ea}
+  .green{fill:#daefe0;stroke:#9bd0ab}
+  .amber{fill:#fbeed1;stroke:#e5c987}
+  .red{fill:#f7dcdc;stroke:#e3a8a8}
+</style>
+<text x="40" y="30" class="h">What a generated job does, end to end</text>
+<rect x="40" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="125" y="78" text-anchor="middle" class="cap">1 · PREJOB</text>
+<rect x="55" y="98" width="140" height="48" rx="7" class="amber"/>
+<text x="125" y="118" text-anchor="middle" class="t">Load context</text>
+<text x="125" y="134" text-anchor="middle" class="s">tContextLoad</text>
+<rect x="55" y="162" width="140" height="48" rx="7" class="amber"/>
+<text x="125" y="182" text-anchor="middle" class="t">Begin stats</text>
+<text x="125" y="198" text-anchor="middle" class="s">JobName, start, init</text>
+<rect x="255" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="340" y="78" text-anchor="middle" class="cap">2 · DATA FLOW (generated)</text>
+<rect x="270" y="92" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="112" text-anchor="middle" class="t">Source</text>
+<text x="340" y="127" text-anchor="middle" class="s">file / DB · schema fetched</text>
+<rect x="270" y="148" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="168" text-anchor="middle" class="t">tMap / lookups</text>
+<text x="340" y="183" text-anchor="middle" class="s">map · join · filter</text>
+<rect x="270" y="204" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="224" text-anchor="middle" class="t">Target</text>
+<text x="340" y="239" text-anchor="middle" class="s">Parquet / file / DB</text>
+<rect x="470" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="555" y="78" text-anchor="middle" class="cap">3 · ON SUCCESS</text>
+<rect x="485" y="92" width="140" height="44" rx="7" class="green"/>
+<text x="555" y="112" text-anchor="middle" class="t">End stats</text>
+<text x="555" y="127" text-anchor="middle" class="s">src/tgt/reject · duration</text>
+<rect x="485" y="148" width="140" height="44" rx="7" class="green"/>
+<text x="555" y="168" text-anchor="middle" class="t">S3 push</text>
+<text x="555" y="183" text-anchor="middle" class="s">aws s3 cp (only if ok)</text>
+<rect x="485" y="204" width="140" height="44" rx="7" class="red"/>
+<text x="555" y="224" text-anchor="middle" class="t">Reconcile gate</text>
+<text x="555" y="239" text-anchor="middle" class="s">reject &gt; max → tDie</text>
+<defs><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7a8aa0"/></marker></defs>
+<line x1="210" y1="180" x2="252" y2="150" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="425" y1="150" x2="467" y2="120" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="40" y="332" class="s">Constant in every job (house wrapper): prejob, stats, joblets — only NB_LINE refs change.</text>
+<text x="490" y="332" class="s" fill="#b05555">red = fails job (non-zero exit)</text>
+</svg>
+</div>
+<hr/><h1>Documentation Index</h1>
+<h1 id="talendframework-documentation">TalendFramework — Documentation</h1>
+<p>Start here. The framework generates Talend Standard jobs (<code>.item</code>/<code>.properties</code>)
+from small JSON configs, deploys them to the Studio workspace, and emits run
+scripts for Autosys/TAC.</p>
+<h2 id="read-in-this-order">Read in this order</h2>
+<table>
+<thead>
+<tr>
+<th>Doc</th>
+<th>For</th>
+<th>What's inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="RUNBOOK.md">RUNBOOK.md</a></td>
+<td><strong>operators / first-timers</strong></td>
+<td>prerequisites, the 4-step pipeline, common tasks, running on Autosys, troubleshooting, every script at a glance</td>
+</tr>
+<tr>
+<td><a href="ARCHITECTURE.md">ARCHITECTURE.md</a></td>
+<td><strong>developers</strong></td>
+<td>how the framework works, anatomy of a generated job, the data models, why it's structured this way + diagrams</td>
+</tr>
+<tr>
+<td><a href="../GENERIC_FRAMEWORK_README.md">../GENERIC_FRAMEWORK_README.md</a></td>
+<td><strong>config authors</strong></td>
+<td>every config option with examples (schemas, delta, S3, runtime, reconcile, settings reference)</td>
+</tr>
+<tr>
+<td><a href="../STANDARDIZATION_DESIGN.md">../STANDARDIZATION_DESIGN.md</a></td>
+<td><strong>planning</strong></td>
+<td>the full automation blueprint + roadmap (what's built, what's next)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="diagrams">Diagrams</h2>
+<ul>
+<li><a href="diagrams/pipeline.svg">diagrams/pipeline.svg</a> — how the framework links to Talend jobs (config → framework → Talend runtime).</li>
+<li><a href="diagrams/job_anatomy.svg">diagrams/job_anatomy.svg</a> — what a generated job does end to end (prejob → data flow → success/gate).</li>
+</ul>
+<h2 id="30-second-mental-model">30-second mental model</h2>
+<pre><code>metadata/jobs/&lt;Job&gt;.json   (you write this)
+        │
+        ▼  generate_jobs_generic.py + talend_job_builder.py  (uses component_catalog.json)
+generated/&lt;Job&gt;.item + .properties   ← the only thing Talend consumes (&quot;the seam&quot;)
+        │
+        ▼  deploy_jobs.py
+Studio workspace /process/demo  →  Build Job  →  run on Autosys/TAC
+</code></pre>
+<ul>
+<li><strong>Config</strong> says <em>what</em> (source, target, schema, options).</li>
+<li><strong>Catalog</strong> says <em>what's possible</em> (every component's real parameters).</li>
+<li><strong>Wrapper</strong> says <em>house style</em> (prejob, stats, joblets) — constant across jobs.</li>
+<li>Values (paths, threads, memory, tolerances) flow in at run time via
+  <code>context.properties</code> / <code>--context_param</code> / JVM env — no rebuild to retune.</li>
+</ul>
+<hr/><h1>Runbook</h1>
+<h1 id="talendframework-runbook">TalendFramework — Runbook</h1>
+<p>Operational guide for generating, deploying, and running Talend jobs from
+config. If you only read one page, read this.</p>
+<hr />
+<h2 id="0-what-this-framework-is-one-paragraph">0. What this framework is (one paragraph)</h2>
+<p>A set of Python scripts that <strong>generate Talend Standard jobs</strong> (<code>.item</code> +
+<code>.properties</code>) from small JSON configs, using the <em>real</em> component definitions
+from your Talend install. You describe a job (source, target, schema, options);
+the framework writes the Talend job files, deploys them into the Studio
+workspace, and emits run scripts for Autosys/TAC. No hand-building jobs in the
+Studio GUI.</p>
+<pre><code>JSON config  ──►  Python generator  ──►  &lt;Job&gt;.item / .properties  ──►  Studio workspace  ──►  build &amp; run
+</code></pre>
+<hr />
+<h2 id="1-prerequisites">1. Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td>Use the bundled venv: <code>C:\TalendFramework_bkp\venv\Scripts\python.exe</code></td>
+</tr>
+<tr>
+<td>Libraries</td>
+<td><code>pandas</code>, <code>lxml</code>, <code>sqlalchemy</code> (already installed). DB drivers per engine: <code>pymysql</code> / <code>oracledb</code> / <code>pyodbc</code> / <code>psycopg2-binary</code></td>
+</tr>
+<tr>
+<td>Talend install</td>
+<td><code>C:\TOS_DI-V8.0.120250226\Talend-Studio-...</code> (for the component catalog + deploy target)</td>
+</tr>
+<tr>
+<td>Workspace</td>
+<td><code>...\workspace\TalendCloud-908685576\TALENDCLOUD\process</code> (jobs deploy here)</td>
+</tr>
+</tbody>
+</table>
+<p>All commands below assume CWD = <code>C:\TalendFramework_bkp</code> and <code>py</code> =
+<code>venv\Scripts\python.exe</code>.</p>
+<hr />
+<h2 id="2-folder-map">2. Folder map</h2>
+<pre><code>TalendFramework_bkp/
+├─ scripts/                         # the engine
+│  ├─ extract_components.py         #  1. build the component catalog from the install
+│  ├─ generate_jobs_generic.py      #  2. driver: read configs -&gt; generate jobs
+│  ├─ talend_job_builder.py         #     core builder (imported by the driver)
+│  ├─ deploy_jobs.py                #  3. copy generated jobs into the Studio workspace
+│  ├─ db_schema.py                  #     live DB schema fetch (SQLAlchemy)
+│  ├─ repo_metadata.py              #     offline DB schema from Talend repo metadata
+│  ├─ describe_component.py         #     list a component's settable options
+│  └─ selftest.py                   #     regenerate everything + assert structure
+├─ metadata/
+│  ├─ component_catalog.json        # OUTPUT of step 1 (every component's params)
+│  ├─ component_index.csv           #   browsable index of the catalog
+│  ├─ db_connections.json           # DB connection strings (name -&gt; SQLAlchemy url)
+│  └─ jobs/*.json                   # YOUR job configs (one per job)
+├─ generated/                       # OUTPUT: &lt;Job&gt;.item/.properties + run/ scripts
+│  └─ run/run_&lt;Job&gt;.sh|.bat         #   Autosys/TAC run wrappers
+├─ templates/scaffold_house.wrapper.item  # cached house scaffolding (auto-harvested)
+└─ docs/                            # this runbook + architecture
+</code></pre>
+<hr />
+<h2 id="3-the-pipeline-4-steps">3. The pipeline (4 steps)</h2>
+<h3 id="step-1-build-the-component-catalog-once-per-install-after-a-patch">Step 1 — Build the component catalog (once per install / after a patch)</h3>
+<pre><code>py scripts\extract_components.py
+</code></pre>
+<p>Scans the Talend install, parses every component's <code>_java.xml</code>, writes
+<code>metadata/component_catalog.json</code> (+ <code>component_index.csv</code>). ~1,036 components.
+Re-run only when the install changes.</p>
+<h3 id="step-2-write-a-job-config">Step 2 — Write a job config</h3>
+<p>Create <code>metadata/jobs/&lt;JobName&gt;.json</code>. Minimal DB→file example:</p>
+<pre><code class="language-json">{
+  &quot;job_name&quot;: &quot;Load_Clients&quot;,
+  &quot;components&quot;: [
+    { &quot;type&quot;: &quot;tMysqlInput&quot;, &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tMysqlInput_1&quot;,
+      &quot;schema_from_db&quot;: { &quot;connection&quot;: &quot;mysql&quot;, &quot;table&quot;: &quot;clients&quot; } },
+    { &quot;type&quot;: &quot;tFileOutputDelimited&quot;, &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputDelimited_1&quot;,
+      &quot;settings&quot;: { &quot;FILENAME&quot;: &quot;context.outDir+\&quot;/clients.csv\&quot;&quot; } }
+  ]
+}
+</code></pre>
+<p>See <code>docs/ARCHITECTURE.md</code> §Config reference and <code>GENERIC_FRAMEWORK_README.md</code>
+for every option (schema modes, delta, S3, runtime, reconcile, …).</p>
+<h3 id="step-3-generate">Step 3 — Generate</h3>
+<pre><code>py scripts\generate_jobs_generic.py                          # all configs
+py scripts\generate_jobs_generic.py metadata\jobs\Load_Clients.json   # one
+</code></pre>
+<p>Writes <code>generated/&lt;Job&gt;_&lt;ver&gt;.item</code> + <code>.properties</code> (+ <code>generated/run/</code>
+wrappers). Validates as it goes.</p>
+<h3 id="step-4-deploy-into-the-studio-workspace">Step 4 — Deploy into the Studio workspace</h3>
+<pre><code>py scripts\deploy_jobs.py                 # all
+py scripts\deploy_jobs.py Load_Clients    # one
+py scripts\deploy_jobs.py --dry-run       # preview, change nothing
+</code></pre>
+<p>Copies into <code>...\process\demo</code>, backs up anything it overwrites, sets the repo
+folder path, and warns on id collisions.</p>
+<p>Then in <strong>Talend Studio</strong>: <strong>fully restart Studio</strong> (it caches open jobs), press
+<strong>F5</strong> on the Repository, open the job under <code>demo</code>.</p>
+<hr />
+<h2 id="4-common-tasks-cookbook">4. Common tasks (cookbook)</h2>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List a DB's tables (live)</td>
+<td><code>py scripts\db_schema.py &lt;conn&gt;</code></td>
+</tr>
+<tr>
+<td>Show a fetched table schema</td>
+<td><code>py scripts\db_schema.py &lt;conn&gt; &lt;table&gt;</code></td>
+</tr>
+<tr>
+<td>See a component's options</td>
+<td><code>py scripts\describe_component.py tFileInputDelimited [--all]</code></td>
+</tr>
+<tr>
+<td>Add a DB connection</td>
+<td>edit <code>metadata/db_connections.json</code> (<code>"name": {"url": "&lt;sqlalchemy url&gt;"}</code>)</td>
+</tr>
+<tr>
+<td>Regenerate + verify all</td>
+<td><code>py scripts\selftest.py</code> (expect "16/16 checks passed")</td>
+</tr>
+<tr>
+<td>Preview a deploy</td>
+<td><code>py scripts\deploy_jobs.py --dry-run</code></td>
+</tr>
+<tr>
+<td>Re-harvest the wrapper</td>
+<td>delete <code>templates/scaffold_house.wrapper.item</code> (or set <code>"rebuild_wrapper": true</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-running-a-job-autosys-tac">5. Running a job (Autosys / TAC)</h2>
+<ol>
+<li>In Studio, <strong>Build Job</strong> (or Talend CommandLine <code>buildJob</code>) → standalone zip.</li>
+<li>Unpack on the run host; point <code>JOB_HOME</code> at it.</li>
+<li>Autosys/cron calls the generated wrapper, overriding values via env:
+   <code>JVM_XMX=4g THREADCOUNT=8 INDIR=/data/in OUTDIR=/data/out \
+     generated/run/run_Load_Clients.sh</code>
+   The wrapper forwards each as <code>--context_param</code> and sets JVM. Override channels:
+   <strong>env → --context_param</strong> (values), <strong>JVM_XMX</strong> (memory), <strong>rebuild</strong> (structure).</li>
+<li>Exit code drives the schedule: clean = 0; reconciliation failure = the
+   configured <code>exit_code</code> (default 1).</li>
+</ol>
+<p>Runtime values otherwise live in <strong><code>context.properties</code></strong> (loaded by the job's
+<code>tContextLoad</code> at run time) — <code>inDir</code>, <code>outDir</code>, <code>SQLiteDBPath</code>, <code>stagingDir</code>,
+<code>maxRejects</code>, etc.</p>
+<hr />
+<h2 id="6-troubleshooting">6. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause / fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes don't show in Studio</td>
+<td>Studio cached the job — <strong>fully restart Studio</strong>, then F5. Deploy when the job's tab is closed.</td>
+</tr>
+<tr>
+<td>"operator != is undefined for int, null"</td>
+<td>A non-nullable lookup key in a null-check; LEFT-OUTER lookups are auto-nullable now — re-generate.</td>
+</tr>
+<tr>
+<td>tMap mappings blank</td>
+<td>Re-generate (fixed: TalendMapper namespace, unique row labels, lineStyle=8 lookups).</td>
+</tr>
+<tr>
+<td>Can't edit job properties / rename</td>
+<td><code>.properties</code> needs the project <code>author</code> link — re-generate (auto-added).</td>
+</tr>
+<tr>
+<td><code>String x = SNAPPY</code> compile error</td>
+<td>List value not resolved — re-generate (list options now map to item values).</td>
+</tr>
+<tr>
+<td>Live DB fetch fails</td>
+<td>DB unreachable/creds — it falls back to repo metadata; or set <code>"source": "repo"</code>.</td>
+</tr>
+<tr>
+<td>id collision warning on deploy</td>
+<td>A generated id matches another workspace job — re-generate (the generator scans the workspace).</td>
+</tr>
+<tr>
+<td>Job fails with "Reconciliation FAILED"</td>
+<td>Intended: rejects &gt; <code>max_rejects</code>. Inspect counts; relax with <code>--context_param maxRejects=N</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-quick-reference-every-script">7. Quick reference — every script</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Run when</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extract_components.py</code></td>
+<td>install changes</td>
+<td>Talend install</td>
+<td><code>component_catalog.json</code>, <code>component_index.csv</code></td>
+</tr>
+<tr>
+<td><code>generate_jobs_generic.py</code></td>
+<td>per job change</td>
+<td><code>metadata/jobs/*.json</code> + catalog</td>
+<td><code>generated/*.item/.properties</code> + <code>run/</code></td>
+</tr>
+<tr>
+<td><code>talend_job_builder.py</code></td>
+<td>(library)</td>
+<td>—</td>
+<td>— (imported)</td>
+</tr>
+<tr>
+<td><code>deploy_jobs.py</code></td>
+<td>after generate</td>
+<td><code>generated/*</code></td>
+<td>files in <code>...\process\demo</code></td>
+</tr>
+<tr>
+<td><code>db_schema.py</code></td>
+<td>exploring a DB</td>
+<td><code>db_connections.json</code></td>
+<td>prints schema/tables</td>
+</tr>
+<tr>
+<td><code>repo_metadata.py</code></td>
+<td>offline DB schema</td>
+<td>Talend repo metadata</td>
+<td>prints schema/tables</td>
+</tr>
+<tr>
+<td><code>describe_component.py</code></td>
+<td>writing a config</td>
+<td>catalog</td>
+<td>prints a component's options</td>
+</tr>
+<tr>
+<td><code>selftest.py</code></td>
+<td>before commit</td>
+<td>all configs</td>
+<td>pass/fail report</td>
+</tr>
+</tbody>
+</table>
+<hr/><h1>Architecture</h1>
+<h1 id="talendframework-architecture">TalendFramework — Architecture</h1>
+<p>How the framework is built, what a generated Talend job looks like end-to-end,
+and how the two fit together. Diagrams are Mermaid (render on GitHub / VS Code /
+most markdown viewers); SVG copies live in <code>docs/diagrams/</code>.</p>
+<hr />
+<h2 id="1-big-picture-framework-jobs">1. Big picture — framework ↔ jobs</h2>
+<p>The framework is a <strong>code generator</strong>. It turns config into Talend job files,
+deploys them, and the Talend runtime executes them. Two worlds, one seam (the
+<code>.item</code>/<code>.properties</code> files). Rendered diagrams: <a href="diagrams/pipeline.svg"><code>diagrams/pipeline.svg</code></a>
+(this section) and <a href="diagrams/job_anatomy.svg"><code>diagrams/job_anatomy.svg</code></a> (§3).</p>
+<pre class="mermaid">flowchart LR
+  subgraph DEV["Developer (config)"]
+    CFG["metadata/jobs/&lt;Job&gt;.json"]
+    DBC["metadata/db_connections.json"]
+    CTX["context.properties (runtime values)"]
+  end
+
+  subgraph FW["TalendFramework (Python)"]
+    EX["extract_components.py"]
+    CAT[("component_catalog.json")]
+    GEN["generate_jobs_generic.py + talend_job_builder.py"]
+    DEP["deploy_jobs.py"]
+  end
+
+  subgraph TAL["Talend (runtime)"]
+    WS["Studio workspace /process/demo"]
+    BUILD["Build Job → standalone artifact"]
+    RUN["run on Autosys / TAC"]
+  end
+
+  INSTALL["Talend install plugins (_java.xml)"] --> EX --> CAT
+  CFG --> GEN
+  DBC --> GEN
+  CAT --> GEN
+  GEN -->|".item / .properties"| DEP --> WS --> BUILD --> RUN
+  CTX -. loaded at run time .-> RUN
+  GEN -->|"run_&lt;Job&gt;.sh/.bat"| RUN
+</pre>
+
+<p><strong>The seam:</strong> the framework's only output that Talend consumes is the pair of
+<code>.item</code> (the job graph) + <code>.properties</code> (job identity). Everything Talend does
+after that — build, run — is standard Talend.</p>
+<hr />
+<h2 id="2-framework-internals-scripts-and-data-flow">2. Framework internals — scripts and data flow</h2>
+<pre class="mermaid">flowchart TD
+  INSTALL["Talend install\n(plugins/*/components/*_java.xml)"]
+  EX["extract_components.py\nparse every component"]
+  CAT[("metadata/component_catalog.json\n+ component_index.csv")]
+  INSTALL --> EX --> CAT
+
+  CFG["metadata/jobs/&lt;Job&gt;.json\n(source, target, schema, options)"]
+  DRV["generate_jobs_generic.py\n(driver: resolve schema, query, runtime)"]
+  DBLIVE["db_schema.py\n(live DB via SQLAlchemy)"]
+  DBREPO["repo_metadata.py\n(offline: Talend repo metadata)"]
+  BLD["talend_job_builder.py\n(core: nodes, tMap, wrapper, stats, S3, gate)"]
+  WRAP["templates/scaffold_house.wrapper.item\n(harvested house scaffolding)"]
+
+  CFG --> DRV
+  CAT --> DRV
+  DRV -->|schema_from_db| DBLIVE
+  DBLIVE -. fallback .-> DBREPO
+  DRV --> BLD
+  WRAP --> BLD
+  BLD --> OUT["generated/&lt;Job&gt;.item / .properties"]
+  BLD --> RUNS["generated/run/run_&lt;Job&gt;.sh / .bat"]
+
+  OUT --> DEP["deploy_jobs.py\n(backup, path fix, id-collision check)"]
+  DEP --> WS["Studio workspace .../process/demo"]
+  ST["selftest.py"] -. verifies .-> OUT
+</pre>
+
+<p><strong>Responsibilities (single-purpose scripts):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extract_components.py</code></td>
+<td>Read the install → one JSON catalog of every component's params/defaults/connectors. The source of truth for "what a component is".</td>
+</tr>
+<tr>
+<td><code>talend_job_builder.py</code></td>
+<td>The engine. Build <code>.item</code> nodes from the catalog, the tMap, the house wrapper, stats, delta/router, watermark, S3, the reconcile gate, IDs, <code>.properties</code>, run scripts.</td>
+</tr>
+<tr>
+<td><code>generate_jobs_generic.py</code></td>
+<td>The driver. Loop configs; resolve schema (DB live/repo/infer/dynamic/explicit); build the query; apply defaults; call the builder.</td>
+</tr>
+<tr>
+<td><code>db_schema.py</code> / <code>repo_metadata.py</code></td>
+<td>Two ways to get a DB table's columns+types (live vs offline).</td>
+</tr>
+<tr>
+<td><code>deploy_jobs.py</code></td>
+<td>Safely place generated jobs into the workspace.</td>
+</tr>
+<tr>
+<td><code>describe_component.py</code> / <code>selftest.py</code></td>
+<td>Dev aids: discover options; regression-test all jobs.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-anatomy-of-a-generated-talend-job-end-to-end">3. Anatomy of a generated Talend job (end-to-end)</h2>
+<p>Every job is wrapped in the <strong>house scaffolding</strong> (harvested once from the golden
+job). The generated <strong>data flow</strong> is spliced into the middle; stats, S3, and the
+gate hang off it. Example: a file→Parquet→S3 job with the reconcile gate.</p>
+<pre class="mermaid">flowchart TD
+  subgraph PRE["Prejob (runs first)"]
+    PJ["tPrejob_1"] --> CR["tFileInputDelimited_1\n(read context.properties)"] --> CL["tContextLoad_1\n(load context vars)"] --> BG["tJava_2 Begin_Stats\n(JobName, PID, start time, init totals)"] --> CU["cleanUpDir (tFileDelete)"]
+  end
+
+  subgraph FLOW["Data flow (GENERATED per job)"]
+    FL["tFileList\n(iterate context.inDir)"] -->|Iterate| SRC["tFileInputDelimited\n(Dynamic column / typed)"] -->|row1| TGT["tFileOutputParquet\n(→ stagingDir, SNAPPY)"]
+  end
+
+  subgraph POST["On success"]
+    ES["tJava_1 End_Stats\n(src/tgt/reject, status, duration)"]
+    S3["tSystem\n(aws s3 cp → s3://bucket/prefix)"]
+    GATE{"RunIf reject &gt; maxRejects?"}
+    DIE["tDie\n(exit non-zero)"]
+    OK["SUCCESS_FLOW / ERROR_TRACING\n(joblets)"]
+  end
+
+  PRE --> FLOW
+  FL -. OnSubjobOk .-> ES
+  TGT -. OnComponentOk .-> AC["tJava_4 accumulator\n(NB_LINE → SRC/LKP/TGT/REJECT_TOTAL)"]
+  ES --> S3
+  ES --> GATE -->|yes| DIE
+  ES --> OK
+</pre>
+
+<p><strong>Runtime sequence:</strong> prejob loads <code>context.properties</code> and stamps start stats →
+the data flow reads/transforms/writes (and <code>tJava_4</code> accumulates row counts per
+component) → on success <code>End_Stats</code> computes totals/status/duration, the S3 push
+runs, and the reconcile gate fails the job (<code>tDie</code>, non-zero exit) if rejects
+exceed the threshold.</p>
+<p><strong>What varies vs. what's constant:</strong>
+- <strong>Constant (the wrapper):</strong> prejob, context-load, cleanup, Begin/End stats,
+  joblets. Identical in every job — <em>only the <code>tJava_4</code> NB_LINE references change</em>.
+- <strong>Generated per job (the flow):</strong> source → [tMap/lookups/router] → target(s),
+  schema, connections, plus optional S3 push and reconcile gate.</p>
+<hr />
+<h2 id="4-the-three-data-models">4. The three data models</h2>
+<pre class="mermaid">flowchart LR
+  subgraph CATALOG["Component catalog (what CAN be built)"]
+    C1["per component:\nparams, defaults, field types,\nlist items, connectors, returns"]
+  end
+  subgraph CONFIG["Job config (WHAT to build)"]
+    C2["job_name, components[]\n(role/type/settings),\nschema_mode, delta, s3,\nruntime, reconcile"]
+  end
+  subgraph WRAPPER["House wrapper (HOW it's framed)"]
+    C3["harvested scaffolding\nwith __FLOW__ markers +\n__SOURCE__/__TARGET__ tokens"]
+  end
+  C1 --> BUILD["talend_job_builder"]
+  C2 --> BUILD
+  C3 --> BUILD
+  BUILD --> JOB[".item / .properties"]
+</pre>
+
+<ul>
+<li><strong>Catalog</strong> = the vocabulary (every component and its real parameters).</li>
+<li><strong>Config</strong> = the sentence (this job: this source, this target, these options).</li>
+<li><strong>Wrapper</strong> = the house style (prejob/stats/joblets) the sentence is spliced into.</li>
+</ul>
+<hr />
+<h2 id="5-config-reference-summary">5. Config reference (summary)</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job_name</code>, <code>version</code>, <code>repository_path</code></td>
+<td>identity + repo folder</td>
+</tr>
+<tr>
+<td><code>wrapper</code></td>
+<td>house scaffolding (default <code>scaffold_house</code>; <code>false</code> = bare)</td>
+</tr>
+<tr>
+<td><code>components[]</code></td>
+<td>ordered: <code>role</code> ∈ SOURCE/LOOKUP/TRANSFORM/TARGET, <code>type</code>, <code>name</code>, <code>settings{}</code></td>
+</tr>
+<tr>
+<td><code>schema_mode</code></td>
+<td><code>dynamic</code> (schema-agnostic file) / <code>infer</code> / <code>db_auto</code> / <code>db_custom_sql</code> / <code>explicit</code></td>
+</tr>
+<tr>
+<td><code>schema</code> / <code>source_schema</code> / <code>output_schema</code></td>
+<td>explicit columns</td>
+</tr>
+<tr>
+<td><code>schema_from_db</code></td>
+<td><code>{connection, table, source}</code> → live/repo schema fetch</td>
+</tr>
+<tr>
+<td><code>query_mode</code> + <code>custom_sql</code></td>
+<td>AUTO / TABLE / CUSTOM SQL for DB inputs</td>
+</tr>
+<tr>
+<td><code>infer_schema_from</code></td>
+<td>sample file → inferred columns</td>
+</tr>
+<tr>
+<td><code>outputs[]</code></td>
+<td>multi-output router (each: <code>name</code>, <code>filter</code>, <code>columns</code>)</td>
+</tr>
+<tr>
+<td><code>delta_type</code> + <code>watermark</code></td>
+<td>comparison router or timestamp incremental</td>
+</tr>
+<tr>
+<td><code>s3</code></td>
+<td><code>{bucket, prefix, auth, region}</code> → <code>aws s3 cp</code> push on success</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td><code>{threads, commitEvery, batchSize, rowLimit, jvm_xmx, jvm_xms}</code> → context vars + run script</td>
+</tr>
+<tr>
+<td><code>reconcile</code></td>
+<td><code>{enabled, max_rejects, exit_code}</code> → fail on data loss</td>
+</tr>
+</tbody>
+</table>
+<p>Full examples: <code>GENERIC_FRAMEWORK_README.md</code>. Standardization roadmap:
+<code>STANDARDIZATION_DESIGN.md</code>.</p>
+<hr />
+<h2 id="6-why-its-structured-this-way">6. Why it's structured this way</h2>
+<ul>
+<li><strong>Catalog-driven, not template-per-pattern:</strong> one catalog covers all 1,036
+  components, so any source/target works without a new template.</li>
+<li><strong>Wrapper harvested once:</strong> the house standards live in one real golden job;
+  change it once, re-harvest, every job updates.</li>
+<li><strong>Config-only onboarding:</strong> a new job is a small JSON file; the engine and
+  catalog are untouched.</li>
+<li><strong>Generation-time default + runtime override everywhere:</strong> structure is fixed
+  at generation; values flow through <code>context.properties</code> / <code>--context_param</code> /
+  JVM env, so Autosys/TAC retune without a rebuild.</li>
+</ul>
+<hr/><h1>Config Reference</h1>
+<h1 id="talend-generic-job-generator">Talend Generic Job Generator</h1>
+<p>Generate Talend Standard jobs (<code>.item</code> + <code>.properties</code>) <strong>from scratch</strong> for
+<em>any</em> source and <em>any</em> target, driven only by a small JSON config. No
+hand-built template job per pattern is required — components are built from the
+real definitions shipped inside your Talend Studio install.</p>
+<h2 id="how-it-works-two-steps">How it works (two steps)</h2>
+<pre><code>Talend install ──(extract_components.py)──&gt; metadata/component_catalog.json
+job config JSON ──(generate_jobs_generic.py + catalog)──&gt; generated/*.item + *.properties
+</code></pre>
+<ol>
+<li><strong><code>scripts/extract_components.py</code></strong> scans the Talend install's component
+   plugins, parses every <code>&lt;Component&gt;_java.xml</code>, and writes a catalog of all
+   1000+ components: their connectors, parameters, default values, startable
+   flag, family, and return variables. For Standard jobs it always prefers the
+   core <code>localprovider</code> definition over Spark/BigData variants.</li>
+</ol>
+<p><code>python scripts/extract_components.py
+   # or point at another install:
+   python scripts/extract_components.py --studio "D:/Talend-Studio-XYZ"</code></p>
+<p>Outputs:
+   - <code>metadata/component_catalog.json</code> — full catalog (used by the generator)
+   - <code>metadata/component_index.csv</code> — one row per component for browsing
+     (component, role SOURCE/TARGET/TRANSFORM, family, param count, ...)</p>
+<ol start="2">
+<li><strong><code>scripts/generate_jobs_generic.py</code></strong> reads each job config and builds the
+   job: one fully-defaulted node per component, schema attached, source→target
+   columns auto-mapped, FLOW connections wired (with an optional tMap),
+   deterministic collision-free Talend IDs, plus the <code>.properties</code>.</li>
+</ol>
+<p><code>python scripts/generate_jobs_generic.py                      # all configs in metadata/jobs/
+   python scripts/generate_jobs_generic.py metadata/jobs/Load_Customers_File.json
+   python scripts/generate_jobs_generic.py --no-collision       # skip workspace id scan</code></p>
+<p>The engine lives in <code>scripts/talend_job_builder.py</code> (imported by the generator).</p>
+<h2 id="writing-a-job-config">Writing a job config</h2>
+<p>Put a <code>.json</code> file under <code>metadata/jobs/</code>. You declare the job name, the
+components (with their <code>role</code>), and the schema. <strong>That's it</strong> — mapping,
+connections, IDs, contexts and all the component parameters are generated.</p>
+<p>Minimal file → file (schema auto-inferred from a sample CSV header):</p>
+<pre><code class="language-json">{
+  &quot;job_name&quot;: &quot;Load_Customers_File&quot;,
+  &quot;version&quot;: &quot;0.1&quot;,
+  &quot;components&quot;: [
+    {&quot;type&quot;: &quot;tFileInputDelimited&quot;, &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tFileInputDelimited_1&quot;,
+     &quot;settings&quot;: {&quot;FILENAME&quot;: &quot;context.inDir+\&quot;/customers.csv\&quot;&quot;, &quot;FIELDSEPARATOR&quot;: &quot;\&quot;,\&quot;&quot;, &quot;HEADER&quot;: &quot;1&quot;},
+     &quot;infer_schema_from&quot;: &quot;metadata/jobs/sample_customers.csv&quot;},
+    {&quot;type&quot;: &quot;tFileOutputDelimited&quot;, &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputDelimited_1&quot;,
+     &quot;settings&quot;: {&quot;FILENAME&quot;: &quot;context.outDir+\&quot;/customers_out.csv\&quot;&quot;}}
+  ]
+}
+</code></pre>
+<h3 id="config-reference">Config reference</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Where</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>job_name</code>, <code>version</code></td>
+<td>top</td>
+<td>Output file names and <code>.properties</code> label</td>
+</tr>
+<tr>
+<td><code>repository_path</code></td>
+<td>top</td>
+<td>Folder shown in the Studio repository tree (e.g. <code>"Generated"</code>)</td>
+</tr>
+<tr>
+<td><code>default_file_dir</code></td>
+<td>top</td>
+<td>Resolves the <code>__COMP_DEFAULT_FILE_DIR__</code> placeholder (optional)</td>
+</tr>
+<tr>
+<td><code>components[]</code></td>
+<td>top</td>
+<td>Ordered list; needs ≥1 <code>SOURCE</code> and ≥1 <code>TARGET</code>, optional <code>TRANSFORM</code> (tMap)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>component</td>
+<td>Any component name from <code>component_index.csv</code> (e.g. <code>tMysqlInput</code>, <code>tFileInputExcel</code>, <code>tOracleOutput</code>)</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>component</td>
+<td><code>SOURCE</code>, <code>TARGET</code>, or <code>TRANSFORM</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>component</td>
+<td>The unique instance name (e.g. <code>tMysqlInput_1</code>)</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>component</td>
+<td>Override any component parameter by its Talend name. Write values as the <strong>Java expression you'd type in Studio</strong> — e.g. <code>","</code>, <code>context.outDir+"/x.csv"</code>, <code>"SELECT * FROM t"</code>. Escaping is handled for you. Booleans: <code>"true"</code>/<code>"false"</code>.</td>
+</tr>
+<tr>
+<td><code>infer_schema_from</code></td>
+<td>component</td>
+<td>Path to a sample delimited file; schema (names + guessed types) is read from its header</td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td>top</td>
+<td>Explicit columns (used for source and target)</td>
+</tr>
+<tr>
+<td><code>source_schema</code> / <code>output_schema</code></td>
+<td>top</td>
+<td>Use these instead of <code>schema</code> when a tMap changes the shape</td>
+</tr>
+</tbody>
+</table>
+<p>Schema column fields: <code>name</code>, <code>type</code> (<code>integer</code>/<code>string</code>/<code>decimal</code>/<code>date</code>/... or
+a raw <code>id_*</code>), <code>length</code>, <code>precision</code>, <code>key</code>, <code>nullable</code>, <code>pattern</code> (for dates),
+<code>comment</code>, and for tMap outputs <code>expression</code> (e.g. <code>row1.FirstName + " " + row1.LastName</code>).</p>
+<h2 id="the-flow-shape-adapts-to-the-sourcetarget-per-job">The flow shape adapts to the source/target (per job)</h2>
+<p>The generated data flow is not fixed — it is shaped by what the source and
+target actually are, decided from the component's catalog family:</p>
+<table>
+<thead>
+<tr>
+<th>Source kind</th>
+<th>Generated flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FILE</strong> (e.g. <code>tFileInputDelimited</code>, <code>tFileInputExcel</code>)</td>
+<td><code>tFileList → ITERATE → source → [tMap] → target</code> — iterates <code>context.inDir</code>; the source reads each current file</td>
+</tr>
+<tr>
+<td><strong>DB</strong> (e.g. <code>tMysqlInput</code>, <code>tOracleInput</code>)</td>
+<td><code>source(query) → [tMap] → target</code> — direct, no <code>tFileList</code></td>
+</tr>
+</tbody>
+</table>
+<p>Iteration auto-defaults <strong>on</strong> for file sources and <strong>off</strong> for DB sources.
+Override per job on the source component:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;tFileInputDelimited&quot;, &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tFileInputDelimited_2&quot;,
+ &quot;iterate&quot;: false,                       // force a single-file read (no tFileList)
+ &quot;iterate_dir&quot;: &quot;context.inDir&quot;,         // directory to list (default context.inDir)
+ &quot;iterate_filemask&quot;: &quot;\&quot;*.csv\&quot;&quot;}        // file mask (default &quot;*&quot;)
+</code></pre>
+<p>When iterating, the source <code>FILENAME</code> defaults to the current iterated file
+(<code>globalMap … _CURRENT_FILEPATH</code>) unless you set it explicitly. The flow's
+subjob head becomes the <code>tFileList</code>, so in wrapper mode the stats bridges bind
+to it exactly like the golden job.</p>
+<h2 id="audit-stats-scaffolding-opt-in">Audit / stats scaffolding (opt-in)</h2>
+<p>Add <code>"scaffolding": "audit"</code> at the top of a config and the job is wrapped with
+the house-style stats pattern (self-contained — no external joblets needed):</p>
+<ul>
+<li>a <code>tPrejob</code> → <code>Begin_Stats</code> (<code>tJava</code>) that records <code>JobName</code>, <code>PID</code>,
+  <code>jobStartTime</code> and initialises row counters;</li>
+<li>the main <code>SOURCE → [tMap] → TARGET</code> subjob;</li>
+<li>an <code>End_Stats</code> (<code>tJava</code>) fired on <code>OnSubjobOk</code> that reads the source/target
+  <code>NB_LINE</code> returns, computes src/tgt/reject counts and <code>Job_Status</code>, and prints
+  them;</li>
+<li>the audit context variables (<code>jobStartTime</code>, <code>srcRecordCount</code>,
+  <code>rejectRecordCount</code>, <code>Job_Status</code>, ...) are declared automatically.</li>
+</ul>
+<h2 id="house-scaffolding-is-the-default-for-every-job">House scaffolding is the default for EVERY job</h2>
+<p>Every generated job is wrapped in the common house scaffolding (prejob,
+<code>tContextLoad</code>, cleanup, begin/end stats, <code>SUCCESS_FLOW</code> / <code>ERROR_TRACING</code>
+joblets) <strong>automatically</strong> — you don't set anything per job. The scaffolding is
+identical across all jobs; the <strong>only</strong> thing that changes inside it is the
+<code>NB_LINE</code> row-count references, which rebind to that job's actual source/target
+components:</p>
+<table>
+<thead>
+<tr>
+<th>Job (source → target)</th>
+<th>Stats <code>NB_LINE</code> references</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>file → file</td>
+<td><code>tFileInputDelimited_2_NB_LINE</code>, <code>tFileOutputDelimited_1_NB_LINE</code></td>
+</tr>
+<tr>
+<td><strong>DB</strong> → file</td>
+<td><code>tMysqlInput_1_NB_LINE</code>, <code>tFileOutputDelimited_1_NB_LINE</code></td>
+</tr>
+<tr>
+<td>file + lookup → file</td>
+<td><code>tFileInputDelimited_3_NB_LINE</code>, <code>tFileOutputDelimited_3_NB_LINE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Opt out / override per job:
+- <code>"wrapper": false</code> → bare job, no scaffolding.
+- <code>"scaffolding": "audit"</code> → the lightweight self-contained stats instead.
+- <code>"wrapper": "&lt;other_name&gt;"</code> → a different harvested wrapper.
+Globally: <code>python scripts/generate_jobs_generic.py --wrapper ''</code> defaults to bare
+jobs; <code>--wrapper my_house</code> changes the default wrapper for all jobs.</p>
+<p>If a generated component name collides with a scaffolding name (e.g. a source
+named <code>tFileInputDelimited_1</code>, which the context-reader uses), it is renamed
+automatically (logged as <code>note: renamed ...</code>).</p>
+<h3 id="how-the-wrapper-is-built-once">How the wrapper is built (once)</h3>
+<p>Add <code>"wrapper": "scaffold_house"</code> is implied; the wrapper is <strong>harvested once</strong>
+from a golden job:</p>
+<pre><code class="language-json">{
+  &quot;job_name&quot;: &quot;Load_Customers_File_Wrapped&quot;,
+  &quot;wrapper&quot;: &quot;scaffold_house&quot;,
+  &quot;components&quot;: [ {source...}, {target...} ],
+  &quot;schema&quot;: [ ... ]
+}
+</code></pre>
+<p>How it works:
+- The reusable scaffolding is <strong>harvested once</strong> from a golden job
+  (<code>generated/Load_Employee_Dynamic_0.1.item</code> by default) into
+  <code>templates/scaffold_house.wrapper.item</code>. The variable flow nodes
+  (<code>tFileList_1</code>, <code>tFileInputDelimited_2</code>, <code>tFileOutputDelimited_1</code>) are stripped
+  out and replaced with splice markers + bind tokens.
+- For each job, the generated <code>SOURCE → [tMap/lookups] → TARGET</code> flow is spliced
+  in, and the stats bridges (<code>End_Stats</code> <code>OnSubjobOk</code>, the per-record
+  <code>NB_LINE</code> counters) are rewired to the generated component names.
+- The joblets stay as references — they must already exist in the target
+  project's repository (they do, in <code>TalendCloud-908685576</code>).</p>
+<p>Notes / knobs:
+- Your flow component <code>name</code>s must not collide with the scaffolding names
+  (<code>tPrejob_1</code>, <code>tJava_1/2/4</code>, <code>tFileDelete_1</code>, <code>tContextLoad_1</code>,
+  <code>tFileInputDelimited_1</code>, <code>SUCCESS_FLOW_1</code>, <code>ERROR_TRACING_1</code>) — the generator
+  errors clearly if they do. The samples use <code>tFileInputDelimited_2</code> /
+  <code>tFileOutputDelimited_2</code>.
+- Use a different golden job: set <code>"wrapper_source": "C:/.../Golden_0.1.item"</code>
+  and <code>"wrapper_flow": {"head": "...", "source": "...", "target": "..."}</code>, and a
+  new <code>"wrapper": "&lt;name&gt;"</code>. Re-harvest with <code>"rebuild_wrapper": true</code>.
+- <code>scaffolding: "audit"</code> (below) is the lightweight, self-contained alternative
+  that needs no golden job and no joblets.</p>
+<h2 id="two-delta-strategies">Two delta strategies</h2>
+<p><strong>Type 1 — comparison (insert/update router).</strong> Compare the source against a
+target lookup on the key and route rows to separate outputs. See "Delta router"
+below. Update detection today is filter-based (<code>row2.key != null</code> etc.); refine
+the update filter with a change check or a hash compare.</p>
+<p><strong>Type 2 — watermark (timestamp incremental).</strong> Only process source rows newer
+than the last run, and advance the watermark. Add <code>delta_type: "watermark"</code> and
+a <code>watermark</code> block:</p>
+<pre><code class="language-json">&quot;delta_type&quot;: &quot;watermark&quot;,
+&quot;watermark&quot;: {
+  &quot;column&quot;: &quot;LastModified&quot;,          // source timestamp column (date type)
+  &quot;param&quot;: &quot;lastWatermark&quot;,          // context var holding the last watermark
+  &quot;store&quot;: &quot;file&quot;,                   // &quot;file&quot; or &quot;parameter&quot;
+  &quot;file&quot;: &quot;context.controlDir+\&quot;/orders_watermark.txt\&quot;&quot;,
+  &quot;pattern&quot;: &quot;yyyy-MM-dd HH:mm:ss&quot;,
+  &quot;default&quot;: &quot;1900-01-01 00:00:00&quot;   // used on first run / missing file
+}
+</code></pre>
+<p>What it generates:
+- a tMap output filter <code>row1.LastModified.after(parseDate(pattern, context.lastWatermark))</code>;
+- begin step reads the last watermark (<code>store:"file"</code> reads the state file;
+  <code>"parameter"</code> expects <code>context.lastWatermark</code> to be passed in) and stamps the
+  new watermark as the <strong>run start time</strong> (so nothing modified mid-run is missed);
+- end step persists the new watermark (<code>file</code> → overwrites the state file;
+  <code>parameter</code> → prints it for the caller to store);
+- the watermark context vars are declared automatically.</p>
+<p>Sample: <code>Load_Orders_Watermark.json</code>. To move the watermark to an <strong>audit table</strong>
+later, swap the begin/end persistence for a <code>tDBInput</code>/<code>tDBOutput</code> against your
+control table — the filter and run-time logic stay the same.</p>
+<h2 id="delta-router-multi-output-tmap-insert-update-reject">Delta router (multi-output tMap: insert / update / reject)</h2>
+<p>Split a tMap into several filtered outputs, each to its own target — the classic
+delta/CDC pattern. Add an <code>outputs</code> array and give each <code>TARGET</code> an <code>output</code>
+naming which split it receives:</p>
+<pre><code class="language-json">&quot;components&quot;: [
+  { &quot;role&quot;: &quot;SOURCE&quot;, ... },
+  { &quot;role&quot;: &quot;LOOKUP&quot;, &quot;join_type&quot;: &quot;LEFT_OUTER&quot;, &quot;join_keys&quot;: [[&quot;EmployeeId&quot;,&quot;EmployeeId&quot;]],
+    &quot;schema&quot;: [ {&quot;name&quot;:&quot;EmployeeId&quot;, ...} ] },
+  { &quot;role&quot;: &quot;TRANSFORM&quot;, &quot;type&quot;: &quot;tMap&quot;, &quot;name&quot;: &quot;tMap_1&quot; },
+  { &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputDelimited_5&quot;, &quot;output&quot;: &quot;inserts&quot;, ... },
+  { &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputDelimited_6&quot;, &quot;output&quot;: &quot;updates&quot;, ... }
+],
+&quot;outputs&quot;: [
+  { &quot;name&quot;: &quot;inserts&quot;, &quot;filter&quot;: &quot;row2.EmployeeId == null&quot;,
+    &quot;columns&quot;: [ {&quot;name&quot;:&quot;EmployeeId&quot;,&quot;expression&quot;:&quot;row1.EmployeeId&quot;, ...}, ... ] },
+  { &quot;name&quot;: &quot;updates&quot;, &quot;filter&quot;: &quot;row2.EmployeeId != null&quot;,
+    &quot;columns&quot;: [ ... ] }
+]
+</code></pre>
+<ul>
+<li>Use a <code>LEFT_OUTER</code> lookup so non-matching source rows pass through with a null
+  lookup key — <code>row2.&lt;key&gt; == null</code> then routes them to <strong>inserts</strong>, and
+  <code>!= null</code> to <strong>updates</strong>. Refine the update filter with a change check, e.g.
+  <code>row2.EmployeeId != null &amp;&amp; !row1.Hash.equals(row2.Hash)</code>.</li>
+<li>Each output becomes its own <code>&lt;outputTables expressionFilter=... activateExpressionFilter="true"&gt;</code>
+  and routes to the matching target via a connection whose <code>metaname</code> is the
+  output name.</li>
+<li>Sample: <code>Load_Employee_Delta_Router.json</code>.</li>
+</ul>
+<h2 id="runtime-parameters-one-file-contextproperties">Runtime parameters — one file: context.properties</h2>
+<p>Job <em>generation</em> is driven by the JSON configs. Job <em>runtime</em> values (paths,
+delimiters, DB file path, etc.) come from a single properties file that the
+house wrapper loads at run time via its <code>tContextLoad</code> step:</p>
+<pre><code>C:/TOS_DI-V8.0.120250226/properties/context.properties
+</code></pre>
+<pre><code class="language-properties">inDir=C:/.../TestData
+outDir=C:/.../outbox/
+SQLiteDBPath=C:/.../Chinook.db
+delimiter=,
+header=1
+controlDir=C:/.../control        # add for watermark jobs
+</code></pre>
+<p>How it works:
+- Each generated job declares its context parameters in the <code>.item</code>, and any
+  <code>context.X</code> you reference in a component setting is <strong>auto-declared</strong> (so a
+  source with <code>"DBNAME": "context.SQLiteDBPath"</code> adds <code>SQLiteDBPath</code>
+  automatically).
+- At run time the wrapper reads <code>context.properties</code> (its path is the
+  <code>contextPath</code> context var) and loads every <code>key=value</code> into the matching
+  context variable.</p>
+<p>So to manage parameters you edit <strong>one file</strong> — <code>context.properties</code>. To use a
+value in a job, reference <code>context.&lt;Key&gt;</code> in a setting, matching the key name
+<strong>exactly</strong> (it is case-sensitive: <code>SQLiteDBPath</code>, not <code>sqliteDbPath</code>). Per-job
+overrides can still be passed on the command line / by a parent job, which
+override the file.</p>
+<h2 id="file-parquet-schema-agnostic-s3">File → Parquet, schema-agnostic, → S3</h2>
+<p>Read any file layout (no schema, header included) and land it as Parquet, then
+push to S3 — driven by <code>schema_mode: "dynamic"</code> and an <code>s3</code> block:</p>
+<pre><code class="language-json">{
+  &quot;job_name&quot;: &quot;Load_Files_To_Parquet&quot;,
+  &quot;schema_mode&quot;: &quot;dynamic&quot;,
+  &quot;s3&quot;: { &quot;bucket&quot;: &quot;my-data-lake&quot;, &quot;prefix&quot;: &quot;raw/orders&quot;, &quot;auth&quot;: &quot;iam&quot;, &quot;region&quot;: &quot;us-east-1&quot; },
+  &quot;components&quot;: [
+    { &quot;type&quot;: &quot;tFileInputDelimited&quot;,  &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tFileInputDelimited_8&quot;,
+      &quot;settings&quot;: { &quot;HEADER&quot;: &quot;1&quot; } },
+    { &quot;type&quot;: &quot;tFileOutputParquet&quot;, &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputParquet_1&quot;,
+      &quot;settings&quot;: { &quot;FILENAME&quot;: &quot;context.stagingDir+\&quot;/\&quot;+((String)globalMap.get(\&quot;tFileList_1_CURRENT_FILE\&quot;))+\&quot;.parquet\&quot;&quot;,
+                    &quot;COMPRESSION&quot;: &quot;SNAPPY&quot; } }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>schema_mode: "dynamic"</code> → one Talend <strong>Dynamic</strong> column reads ANY structure
+  (schema-drift proof, no mapping). <code>tFileList</code> iterates <code>context.inDir</code>; each
+  file → one <code>.parquet</code> in <code>context.stagingDir</code>.</li>
+<li>The <code>s3</code> block adds a <code>tSystem</code> running <code>aws s3 cp &lt;stagingDir&gt; s3://&lt;bucket&gt;/&lt;prefix&gt;/ --recursive</code>,
+  fired from <code>End_Stats</code> so it runs <strong>only on success</strong>.</li>
+<li>Auth defaults to the <strong>IAM instance role</strong> (no keys). <code>bucket</code>/<code>prefix</code>/<code>region</code>
+  become context vars (<code>s3Bucket</code>/<code>s3Prefix</code>/<code>s3Region</code>) — overridable at runtime.
+  Set <code>"auth": "profile", "profile": "name"</code> to use a named AWS profile.</li>
+</ul>
+<p>Note: if classic-DI <code>tFileOutputParquet</code> rejects the Dynamic column on your
+install, switch that job to <code>schema_mode: "infer"</code> (typed columns from a sample
+header) → Parquet; everything else is identical.</p>
+<h2 id="auto-fetch-a-db-tables-schema-live-no-talend-needed">Auto-fetch a DB table's schema (live, no Talend needed)</h2>
+<p>A component can pull its column mapping straight from the database at
+generation time — the script connects, reflects the table, and maps DB types to
+Talend types. No need to define the table in Studio first.</p>
+<ol>
+<li>Put credentials in <code>metadata/db_connections.json</code> (one place, out of the job
+   configs):
+   <code>json
+   { "mysql": { "url": "mysql+pymysql://user:pass@host:3306/db" } }</code>
+   Install the matching driver: <code>pip install pymysql | oracledb | pyodbc | psycopg2-binary</code>.</li>
+<li>Point a component at the table:
+   <code>json
+   { "type": "tMysqlInput", "role": "SOURCE", "name": "tMysqlInput_1",
+     "schema_from_db": { "connection": "mysql", "table": "clients" } }</code></li>
+</ol>
+<p>Resolution order (<code>schema_from_db.source</code>): <code>"auto"</code> (default) tries the <strong>live
+DB</strong> first, then falls back to the <strong>Talend repository metadata</strong>
+(<code>metadata/connections/*.item</code>, what Studio already retrieved); <code>"live"</code> forces
+the DB; <code>"repo"</code> forces the offline repository read. So it works with or without
+a reachable DB.</p>
+<p>Inspect from the CLI:</p>
+<pre><code>python scripts/db_schema.py mysql            # live: list tables
+python scripts/db_schema.py mysql clients    # live: show fetched schema
+python scripts/repo_metadata.py mysql clients  # offline: from Studio's metadata
+</code></pre>
+<h3 id="db-query-modes-auto-table-custom">DB query modes (AUTO / TABLE / CUSTOM)</h3>
+<p>A DB input with <code>schema_from_db</code> builds its SQL per <code>query_mode</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>query_mode</code></th>
+<th>Generated QUERY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTO</code> (default)</td>
+<td><code>SELECT &lt;fetched columns&gt; FROM table</code></td>
+</tr>
+<tr>
+<td><code>TABLE</code></td>
+<td><code>SELECT * FROM table</code></td>
+</tr>
+<tr>
+<td><code>CUSTOM</code></td>
+<td>your <code>custom_sql</code> (schema still fetched from the table for mapping)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-json">{ &quot;type&quot;: &quot;tSQLiteInput&quot;, &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tSQLiteInput_2&quot;,
+  &quot;schema_from_db&quot;: { &quot;connection&quot;: &quot;sqlite&quot;, &quot;table&quot;: &quot;Album&quot; },
+  &quot;query_mode&quot;: &quot;CUSTOM&quot;,
+  &quot;custom_sql&quot;: &quot;SELECT AlbumId, Title, ArtistId FROM Album WHERE ArtistId = 1&quot; }
+</code></pre>
+<p>An explicit <code>QUERY</code> in <code>settings</code> always wins. <code>custom_sql</code> may be a plain
+string (auto-quoted) or a Java expression (<code>"... WHERE dt &gt; "+context.runDate</code>).</p>
+<h2 id="reconciliation-gate-trustworthy-autosys-successfailure">Reconciliation gate (trustworthy Autosys success/failure)</h2>
+<p>Add a <code>reconcile</code> block to fail the job — <strong>non-zero JVM exit</strong>, which Autosys/TAC
+reads as failure — when rejects exceed a threshold:</p>
+<pre><code class="language-json">&quot;reconcile&quot;: { &quot;enabled&quot;: true, &quot;max_rejects&quot;: 0, &quot;exit_code&quot;: 1 }
+</code></pre>
+<ul>
+<li>After <code>End_Stats</code>, a <code>RunIf(context.rejectRecordCount &gt; context.maxRejects)</code> →
+  <code>tDie</code> (<code>EXIT_JVM=true</code>, <code>CODE=exit_code</code>) with a message showing
+  <code>src/tgt/reject</code>.</li>
+<li><code>rejectRecordCount = src − tgt</code>, so this also catches <strong>silent row loss</strong> (not
+  every source row reached the target), not just parser rejects.</li>
+<li><code>maxRejects</code> is a context var (default from config) — relax the tolerance at
+  runtime with <code>--context_param maxRejects=100</code> without a rebuild.</li>
+</ul>
+<h2 id="runtime-knobs-run-wrapper-autosystac">Runtime knobs + run wrapper (Autosys/TAC)</h2>
+<p>Add a <code>runtime</code> block; the knobs become context vars (generation-time defaults)
+and a <code>run_&lt;job&gt;.sh</code>/<code>.bat</code> wrapper is generated under <code>generated/run/</code>:</p>
+<pre><code class="language-json">&quot;runtime&quot;: { &quot;threads&quot;: 4, &quot;commitEvery&quot;: 10000, &quot;batchSize&quot;: 50000,
+             &quot;rowLimit&quot;: 0, &quot;jvm_xmx&quot;: &quot;2g&quot;, &quot;jvm_xms&quot;: &quot;512m&quot; }
+</code></pre>
+<ul>
+<li><code>threads/commitEvery/batchSize/rowLimit/logLevel</code> → context vars
+  (<code>threadCount</code>, <code>commitEvery</code>, …) overridable at run time.</li>
+<li><code>run_&lt;job&gt;.sh</code> sets <code>JVM_XMS/XMX</code> and passes every knob + path as
+  <code>--context_param</code> to the built job. <strong>Autosys/cron</strong> just sets env and calls it:
+  <code>JVM_XMX=4g THREADCOUNT=8 INDIR=/data/in OUTDIR=/data/out \
+    ./run/run_Load_X.sh</code></li>
+<li>Point <code>JOB_HOME</code> at the unpacked Build-Job artifact. Override channels:
+  env → <code>--context_param</code> (values), <code>JVM_XMX</code> (memory), rebuild (structure).</li>
+</ul>
+<h2 id="controlling-component-settings-quick-reference">Controlling component settings (quick reference)</h2>
+<p>Every Studio field is a Talend parameter you set in a component's <code>settings</code>
+(key = the parameter NAME). List fields take the friendly option name
+(<code>"COMPRESSION": "SNAPPY"</code>), resolved to the right value automatically.</p>
+<p>Discover all options for any component:</p>
+<pre><code>python scripts/describe_component.py tFileInputDelimited        # basic
+python scripts/describe_component.py tFileOutputParquet --all   # + advanced
+</code></pre>
+<p>Common keys:</p>
+<table>
+<thead>
+<tr>
+<th>Studio field</th>
+<th>settings key</th>
+<th>Example value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File name / Stream</td>
+<td><code>FILENAME</code></td>
+<td><code>context.inDir+"/f.csv"</code></td>
+</tr>
+<tr>
+<td>Field / Row separator</td>
+<td><code>FIELDSEPARATOR</code> / <code>ROWSEPARATOR</code></td>
+<td><code>","</code> / <code>"\n"</code></td>
+</tr>
+<tr>
+<td>Header / Footer / Limit</td>
+<td><code>HEADER</code> / <code>FOOTER</code> / <code>LIMIT</code></td>
+<td><code>1</code> / <code>0</code> / <code>1000</code></td>
+</tr>
+<tr>
+<td>CSV options + escape/enclosure</td>
+<td><code>CSV_OPTION</code> / <code>ESCAPE_CHAR</code> / <code>TEXT_ENCLOSURE</code></td>
+<td><code>true</code> / <code>"\""</code> / <code>"\""</code></td>
+</tr>
+<tr>
+<td>Skip empty rows</td>
+<td><code>REMOVE_EMPTY_ROW</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td><code>ENCODING</code></td>
+<td><code>"UTF-8"</code></td>
+</tr>
+<tr>
+<td>Trim all / Check date</td>
+<td><code>TRIMALL</code> / <code>CHECK_DATE</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Die on error</td>
+<td><code>DIE_ON_ERROR</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Include header (output)</td>
+<td><code>INCLUDEHEADER</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td>Append (output)</td>
+<td><code>APPEND</code></td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td>Parquet compression</td>
+<td><code>COMPRESSION</code></td>
+<td><code>SNAPPY</code> | <code>GZIP</code> | <code>UNCOMPRESSED</code></td>
+</tr>
+<tr>
+<td>Parquet file action</td>
+<td><code>FILE_ACTION</code></td>
+<td><code>CREATE</code> | <code>OVERWRITE</code></td>
+</tr>
+<tr>
+<td>DB table / query</td>
+<td><code>TABLE</code> / <code>QUERY</code></td>
+<td><code>"orders"</code> / <code>"SELECT ..."</code></td>
+</tr>
+<tr>
+<td>Commit every N (DB out)</td>
+<td><code>COMMIT_EVERY</code></td>
+<td><code>10000</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a <strong>DB input</strong> (<code>tMysqlInput</code>, <code>tOracleInput</code>, …) the <code>TABLE</code> and <code>QUERY</code>
+are auto-built from the fetched columns (see query modes above). Any
+<code>TABLE</code>/<code>QUERY</code> you set yourself wins.</p>
+<p>Custom mapping still wins: if you put an explicit <code>schema</code> / <code>source_schema</code> /
+<code>output_schema</code> in the job config, that is used as-is.</p>
+<p>So a complete DB→file job is just:</p>
+<pre><code class="language-json">{ &quot;job_name&quot;: &quot;Load_Clients&quot;, &quot;components&quot;: [
+  { &quot;type&quot;: &quot;tMysqlInput&quot;, &quot;role&quot;: &quot;SOURCE&quot;, &quot;name&quot;: &quot;tMysqlInput_1&quot;,
+    &quot;schema_from_db&quot;: { &quot;connection&quot;: &quot;mysql&quot;, &quot;table&quot;: &quot;clients&quot; } },
+  { &quot;type&quot;: &quot;tFileOutputDelimited&quot;, &quot;role&quot;: &quot;TARGET&quot;, &quot;name&quot;: &quot;tFileOutputDelimited_8&quot;,
+    &quot;settings&quot;: { &quot;FILENAME&quot;: &quot;context.outDir+\&quot;/clients.csv\&quot;&quot; } }
+] }
+</code></pre>
+<p>The schema, the <code>SELECT</code>, and the source→target mapping are all generated.</p>
+<h3 id="per-output-counts-how-many-inserts-vs-updates">Per-output counts (how many inserts vs updates)</h3>
+<p>The End_Stats step now reports <strong>every</strong> output's row count. Each output target
+exposes its count as <code>&lt;component&gt;_NB_LINE</code> in <code>globalMap</code>, and End_Stats prints
+and stores them by label, e.g. for the router:</p>
+<pre><code>Source rows read : 1000
+inserts rows : 120
+updates rows : 340
+</code></pre>
+<p>and sets <code>globalMap.get("inserts_COUNT")</code>, <code>globalMap.get("updates_COUNT")</code>,
+plus <code>context.srcRecordCount</code> / <code>context.tgtRecordCount</code> (sum of all outputs) /
+<code>context.rejectRecordCount</code> (source − routed). Use those globalMap/context
+values downstream (logging, a control table, email, etc.).</p>
+<h2 id="lookups-joins-multi-input-tmap">Lookups / joins (multi-input tMap)</h2>
+<p>Add component(s) with <code>"role": "LOOKUP"</code> to join reference data in a tMap:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;tFileInputDelimited&quot;, &quot;role&quot;: &quot;LOOKUP&quot;, &quot;name&quot;: &quot;tFileInputDelimited_4&quot;,
+ &quot;settings&quot;: {&quot;FILENAME&quot;: &quot;context.inDir+\&quot;/department.csv\&quot;&quot;, &quot;HEADER&quot;: &quot;1&quot;},
+ &quot;join_type&quot;: &quot;INNER_JOIN&quot;,
+ &quot;join_keys&quot;: [[&quot;DepartmentId&quot;, &quot;DepartmentId&quot;]],
+ &quot;schema&quot;: [ ...lookup columns... ]}
+</code></pre>
+<ul>
+<li><code>join_keys</code>: <code>[[main_column, lookup_column], ...]</code> (one entry per join key).</li>
+<li><code>join_type</code>: <code>INNER_JOIN</code> (only matches) or <code>LEFT_OUTER</code> (keep all main rows).</li>
+<li>The main row is <code>row1</code>, lookups are <code>row2</code>, <code>row3</code>, ... — reference them in
+  <code>output_schema</code> expressions, e.g. <code>"expression": "row2.DepartmentName"</code>.</li>
+</ul>
+<p>This is the building block for delta/CDC-style jobs (compare a source against a
+target lookup on the key, route inserts/updates).</p>
+<h2 id="samples-included">Samples included</h2>
+<ul>
+<li><code>Load_Customers_File.json</code> — file → file, schema inferred from <code>sample_customers.csv</code></li>
+<li><code>Load_Orders_DB_to_File.json</code> — <code>tMysqlInput</code> → file, explicit schema, custom SQL</li>
+<li><code>Load_Customers_With_Transform.json</code> — file → <strong>tMap</strong> → file, computed <code>FullName</code></li>
+<li><code>Load_Customers_Audit.json</code> — file → file <strong>with audit scaffolding</strong></li>
+<li><code>Load_Employee_Join.json</code> — file + <strong>lookup</strong> file → tMap (inner join) → file</li>
+</ul>
+<h2 id="using-the-output-in-studio">Using the output in Studio</h2>
+<p>Copy the generated pair into your workspace process folder, then refresh the
+Studio repository:</p>
+<pre><code>generated\&lt;Job&gt;_&lt;ver&gt;.item
+generated\&lt;Job&gt;_&lt;ver&gt;.properties
+   -&gt;  ...\workspace\TalendCloud-908685576\TALENDCLOUD\process\
+</code></pre>
+<p>The generator scans that folder first so generated internal IDs never collide
+with existing jobs.</p>
+<h2 id="notes-scope">Notes / scope</h2>
+<ul>
+<li>Covers the common ETL shape <code>SOURCE → [tMap] → TARGET</code>. Multi-input tMap
+  lookups, joblets, and audit scaffolding (as in the older <code>V_*</code> templates) are
+  not emitted by the generic path — extend <code>talend_job_builder.py</code> for those.</li>
+<li>Output XML is validated as well-formed. A live open in Talend Studio is the
+  final confirmation; if Studio flags a component version mismatch, re-run
+  <code>extract_components.py</code> against that exact install so versions line up.</li>
+<li>The older <code>generate_jobs_v1..v8.py</code> template-substitution scripts are
+  unchanged and still work for the <code>V_*</code> templates.
+```</li>
+</ul>
+</body></html>

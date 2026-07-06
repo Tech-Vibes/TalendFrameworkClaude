@@ -1,0 +1,3 @@
+{ "job": "Load_JDBC_Album", "preset": "db_to_file", "enabled": true,
+  "from": { "connection": "chinook_jdbc", "table": "Album" },
+  "to":   { "path": "context.outDir+\"/jdbc_album.csv\"" } }

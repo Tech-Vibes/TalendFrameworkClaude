@@ -1,0 +1,42 @@
+{
+  "job_name": "Load_Orders_Watermark",
+  "version": "0.1",
+  "repository_path": "demo",
+  "delta_type": "watermark",
+  "watermark": {
+    "column": "LastModified",
+    "param": "lastWatermark",
+    "new_param": "newWatermark",
+    "store": "file",
+    "file": "context.controlDir+\"/orders_watermark.txt\"",
+    "pattern": "yyyy-MM-dd HH:mm:ss",
+    "default": "1900-01-01 00:00:00"
+  },
+  "components": [
+    {
+      "type": "tFileInputDelimited",
+      "role": "SOURCE",
+      "name": "tFileInputDelimited_7",
+      "settings": {"FILENAME": "context.inDir+\"/orders.csv\"", "FIELDSEPARATOR": "\",\"", "HEADER": "1"}
+    },
+    {"type": "tMap", "role": "TRANSFORM", "name": "tMap_1"},
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_7",
+      "settings": {"FILENAME": "context.outDir+\"/orders_incremental.csv\"", "FIELDSEPARATOR": "\",\"", "INCLUDEHEADER": "true"}
+    }
+  ],
+  "source_schema": [
+    {"name": "OrderId",      "type": "integer", "length": 10, "key": true, "nullable": false},
+    {"name": "CustomerId",   "type": "integer", "length": 10},
+    {"name": "Amount",       "type": "decimal", "length": 18, "precision": 2},
+    {"name": "LastModified", "type": "date",    "length": 30, "pattern": "yyyy-MM-dd HH:mm:ss"}
+  ],
+  "output_schema": [
+    {"name": "OrderId",      "type": "integer", "length": 10, "key": true, "nullable": false, "expression": "row1.OrderId"},
+    {"name": "CustomerId",   "type": "integer", "length": 10, "expression": "row1.CustomerId"},
+    {"name": "Amount",       "type": "decimal", "length": 18, "precision": 2, "expression": "row1.Amount"},
+    {"name": "LastModified", "type": "date",    "length": 30, "pattern": "yyyy-MM-dd HH:mm:ss", "expression": "row1.LastModified"}
+  ]
+}

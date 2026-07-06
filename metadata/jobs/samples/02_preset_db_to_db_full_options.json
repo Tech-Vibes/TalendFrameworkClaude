@@ -1,0 +1,27 @@
+{
+  "job": "Sample_DB_to_DB_AllOptions",
+  "preset": "db_to_db",
+  "enabled": true,
+  "version": "0.1",
+  "repository_path": "demo",
+  "success_flow": true,
+  "error_tracing": true,
+  "from": {
+    "connection": "chinook_jdbc",
+    "table": "Album",
+    "query_mode": "AUTO"
+  },
+  "to": {
+    "connection": "chinook_jdbc",
+    "table": "Album_copy_sample",
+    "data_action": "INSERT",
+    "table_action": "CREATE"
+  },
+  "options": {
+    "multi_thread": true,
+    "parallelize_unit_size": 25000,
+    "reconcile": { "enabled": true, "max_rejects": 0, "exit_code": 1 },
+    "runtime":   { "commitEvery": 5000, "batchSize": 1000, "rowLimit": 0,
+                   "jvm_xmx": "4g", "jvm_xms": "1g", "threads": 8, "logLevel": "INFO" }
+  }
+}

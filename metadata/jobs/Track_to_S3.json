@@ -1,0 +1,23 @@
+{
+  "job": "Track_to_S3",
+  "preset": "db_to_parquet_s3",
+  "from": {
+    "connection": "sqlite",
+    "table": "Track",
+    "query_mode": "AUTO"
+  },
+  "to": {
+    "bucket": "my-lake",
+    "prefix": "raw/track"
+  },
+  "enabled": false,
+  "options": {
+    "reconcile": {
+      "enabled": true,
+      "max_rejects": 0
+    },
+    "runtime": {
+      "rowLimit": 1000
+    }
+  }
+}

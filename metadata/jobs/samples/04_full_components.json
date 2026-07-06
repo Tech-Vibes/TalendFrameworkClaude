@@ -1,0 +1,14 @@
+{
+  "job_name": "Sample_Full_Components",
+  "version": "0.1",
+  "repository_path": "demo",
+  "wrapper": "scaffold_house",
+  "components": [
+    { "type": "tSQLiteInput", "role": "SOURCE", "name": "tSQLiteInput_1",
+      "schema_from_db": { "connection": "sqlite", "table": "Genre", "source": "auto" },
+      "query_mode": "AUTO" },
+    { "type": "tFileOutputDelimited", "role": "TARGET", "name": "tFileOutputDelimited_1",
+      "settings": { "FILENAME": "context.outDir+\"/genre_full.csv\"", "INCLUDEHEADER": "true" } }
+  ],
+  "options": { "reconcile": { "enabled": false } }
+}

@@ -1,0 +1,29 @@
+{
+  "job_name": "Load_Customers_File",
+  "version": "0.1",
+  "repository_path": "Generated",
+  "reconcile": { "enabled": true, "max_rejects": 0, "exit_code": 1 },
+  "components": [
+    {
+      "type": "tFileInputDelimited",
+      "role": "SOURCE",
+      "name": "tFileInputDelimited_1",
+      "settings": {
+        "FILENAME": "context.inDir+\"/customers.csv\"",
+        "FIELDSEPARATOR": "\",\"",
+        "HEADER": "1"
+      },
+      "infer_schema_from": "metadata/jobs/sample_customers.csv"
+    },
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_1",
+      "settings": {
+        "FILENAME": "context.outDir+\"/customers_out.csv\"",
+        "FIELDSEPARATOR": "\",\"",
+        "INCLUDEHEADER": "true"
+      }
+    }
+  ]
+}

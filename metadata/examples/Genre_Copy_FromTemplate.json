@@ -1,0 +1,3 @@
+{ "job": "Genre_Copy_FromTemplate", "template": "V_REF_JDBCOutput",
+  "from": { "connection": "chinook_jdbc", "table": "Genre" },
+  "to":   { "table": "Genre_copy_tpl" } }

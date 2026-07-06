@@ -1,0 +1,61 @@
+job_name,column_order,column_name,db_column_name,key_flag,compare_flag,lookup_flag,lookup_name,lookup_column,delta_role,source_talend_type,target_talend_type,db_type,nullable,date_pattern,length,precision,default_value,comment,target_column,target_db_column,transform_expr,active_flag
+Load_Employee_Dynamic,1,id_int,id_int,Y,N,N,,,KEY,id_Integer,id_Integer,INT,false,,10,0,,Integer primary key,id_int,id_int,row2.id_int,Y
+Load_Employee_Dynamic,2,id_bigint,id_bigint,N,N,N,,,DATA,id_Long,id_Long,BIGINT,true,,19,0,,Large numeric identifier,id_bigint,id_bigint,row2.id_bigint,Y
+Load_Employee_Dynamic,3,amount_decimal,amount_decimal,N,Y,N,,,COMPARE,id_BigDecimal,id_BigDecimal,DECIMAL,true,,18,2,,Amount value,amount_decimal,amount_decimal,row2.amount_decimal,Y
+Load_Employee_Dynamic,4,price_float,price_float,N,Y,N,,,COMPARE,id_Float,id_Float,FLOAT,true,,10,3,,Price value,price_float,price_float,row2.price_float,Y
+Load_Employee_Dynamic,5,is_active_boolean,is_active_boolean,N,Y,N,,,COMPARE,id_Boolean,id_Boolean,BOOLEAN,true,,5,0,,Active flag,is_active_boolean,is_active_boolean,row2.is_active_boolean,Y
+Load_Employee_Dynamic,6,created_date,created_date,N,Y,N,,,COMPARE,id_Date,id_Date,DATE,true,"""yyyy-MM-dd""",20,0,,Created date,created_date,created_date,row2.created_date,Y
+Load_Employee_Dynamic,7,created_timestamp,created_timestamp,N,Y,N,,,COMPARE,id_Date,id_Date,TIMESTAMP,true,"""yyyy-MM-dd HH:mm:ss""",30,0,,Created timestamp,created_timestamp,created_timestamp,row2.created_timestamp,Y
+Load_Employee_Dynamic,8,first_name,first_name,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,First name,first_name,first_name,row2.first_name,Y
+Load_Employee_Dynamic,9,last_name,last_name,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,Last name,last_name,last_name,row2.last_name,Y
+Load_Employee_Dynamic,10,email,email,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,255,0,,Email,email,email,row2.email,Y
+Load_Employee_Dynamic,11,phone,phone,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,30,0,,Phone,phone,phone,row2.phone,Y
+Load_Employee_Dynamic,12,status,status,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,50,0,,Status,status,status,row2.status,Y
+Load_Employee_Dynamic,13,description,description,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,500,0,,Description,description,description,row2.description,Y
+Load_Employee_Dynamic,14,category,category,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,Category,category,category,row2.category,Y
+Load_Employee_Dynamic,15,quantity,quantity,N,Y,N,,,COMPARE,id_Integer,id_Integer,INT,true,,10,0,,Quantity,quantity,quantity,row2.quantity,Y
+Load_Employee_Dynamic,16,rating,rating,N,Y,N,,,COMPARE,id_Integer,id_Integer,INT,true,,10,0,,Rating,rating,rating,row2.rating,Y
+Load_Employee_Dynamic,17,uuid,uuid,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,36,0,,UUID,uuid,uuid,row2.uuid,Y
+Load_Employee_Dynamic,18,country_code,country_code,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,2,0,,Country,country_code,country_code,row2.country_code,Y
+Load_Employee_Dynamic,19,percentage,percentage,N,Y,N,,,COMPARE,id_BigDecimal,id_BigDecimal,DECIMAL,true,,5,2,,Percentage,percentage,percentage,row2.percentage,Y
+Load_Employee_Dynamic,20,notes,notes,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,1000,0,,Notes,notes,notes,row2.notes,Y
+Load_Product_File,1,id_int,id_int,Y,N,N,,,KEY,id_Integer,id_Integer,INT,false,,10,0,,Integer primary key,id_int,id_int,row2.id_int,Y
+Load_Product_File,2,id_bigint,id_bigint,N,N,N,,,DATA,id_Long,id_Long,BIGINT,true,,19,0,,Large numeric identifier,id_bigint,id_bigint,row2.id_bigint,Y
+Load_Product_File,3,amount_decimal,amount_decimal,N,Y,N,,,COMPARE,id_BigDecimal,id_BigDecimal,DECIMAL,true,,18,2,,Amount value,amount_decimal,amount_decimal,row2.amount_decimal,Y
+Load_Product_File,4,price_float,price_float,N,Y,N,,,COMPARE,id_Float,id_Float,FLOAT,true,,10,3,,Price value,price_float,price_float,row2.price_float,Y
+Load_Product_File,5,is_active_boolean,is_active_boolean,N,Y,N,,,COMPARE,id_Boolean,id_Boolean,BOOLEAN,true,,5,0,,Active flag,is_active_boolean,is_active_boolean,row2.is_active_boolean,Y
+Load_Product_File,6,created_date,created_date,N,Y,N,,,COMPARE,id_Date,id_Date,DATE,true,"""yyyy-MM-dd""",20,0,,Created date,created_date,created_date,row2.created_date,Y
+Load_Product_File,7,created_timestamp,created_timestamp,N,Y,N,,,COMPARE,id_Date,id_Date,TIMESTAMP,true,"""yyyy-MM-dd HH:mm:ss""",30,0,,Created timestamp,created_timestamp,created_timestamp,row2.created_timestamp,Y
+Load_Product_File,8,first_name,first_name,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,First name,first_name,first_name,row2.first_name,Y
+Load_Product_File,9,last_name,last_name,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,Last name,last_name,last_name,row2.last_name,Y
+Load_Product_File,10,email,email,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,255,0,,Email,email,email,row2.email,Y
+Load_Product_File,11,phone,phone,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,30,0,,Phone,phone,phone,row2.phone,Y
+Load_Product_File,12,status,status,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,50,0,,Status,status,status,row2.status,Y
+Load_Product_File,13,description,description,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,500,0,,Description,description,description,row2.description,Y
+Load_Product_File,14,category,category,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,100,0,,Category,category,category,row2.category,Y
+Load_Product_File,15,quantity,quantity,N,Y,N,,,COMPARE,id_Integer,id_Integer,INT,true,,10,0,,Quantity,quantity,quantity,row2.quantity,Y
+Load_Product_File,16,rating,rating,N,Y,N,,,COMPARE,id_Integer,id_Integer,INT,true,,10,0,,Rating,rating,rating,row2.rating,Y
+Load_Product_File,17,uuid,uuid,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,36,0,,UUID,uuid,uuid,row2.uuid,Y
+Load_Product_File,18,country_code,country_code,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,2,0,,Country,country_code,country_code,row2.country_code,Y
+Load_Product_File,19,percentage,percentage,N,Y,N,,,COMPARE,id_BigDecimal,id_BigDecimal,DECIMAL,true,,5,2,,Percentage,percentage,percentage,row2.percentage,Y
+Load_Product_File,20,notes,notes,N,Y,N,,,COMPARE,id_String,id_String,VARCHAR,true,,1000,0,,Notes,notes,notes,row2.notes,Y
+Load_Album_Table,1,AlbumId,AlbumId,Y,N,N,,,KEY,id_Integer,id_Integer,INTEGER,false,,10,0,,Album Primary Key,AlbumId,AlbumId,row2.AlbumId,Y
+Load_Album_Table,2,Title,Title,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,false,,200,0,,Album Title,Title,Title,row2.Title,Y
+Load_Album_Table,3,ArtistId,ArtistId,N,Y,N,,,COMPARE,id_Integer,id_Integer,INTEGER,false,,10,0,,Artist Foreign Key,ArtistId,ArtistId,row2.ArtistId,Y
+Load_Employee_Delta,1,EmployeeId,EmployeeId,Y,N,Y,targetLookup,EmployeeId,KEY,id_Integer,id_Integer,INTEGER,false,,10,0,,Employee Primary Key,EmployeeId,EmployeeId,row3.EmployeeId,Y
+Load_Employee_Delta,2,LastName,LastName,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,false,,100,0,,Last Name,LastName,LastName,row3.LastName,Y
+Load_Employee_Delta,3,FirstName,FirstName,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,false,,100,0,,First Name,FirstName,FirstName,row3.FirstName,Y
+Load_Employee_Delta,4,Title,Title,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,100,0,,Title,Title,Title,row3.Title,Y
+Load_Employee_Delta,5,ReportsTo,ReportsTo,N,Y,N,,,COMPARE,id_Double,id_Double,Double,true,,10,0,,Reports To Employee Id,ReportsTo,ReportsTo,row3.ReportsTo,Y
+Load_Employee_Delta,6,BirthDate,BirthDate,N,Y,N,,,COMPARE,id_Date,id_Date,DATETIME,true,"""yyyy-MM-dd HH:mm:ss""",30,0,,Birth Date,BirthDate,BirthDate,row3.BirthDate,Y
+Load_Employee_Delta,7,HireDate,HireDate,N,Y,N,,,COMPARE,id_Date,id_Date,DATETIME,true,"""yyyy-MM-dd HH:mm:ss""",30,0,,Hire Date,HireDate,HireDate,row3.HireDate,Y
+Load_Employee_Delta,8,Address,Address,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,255,0,,Address,Address,Address,row3.Address,Y
+Load_Employee_Delta,9,City,City,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,100,0,,City,City,City,row3.City,Y
+Load_Employee_Delta,10,State,State,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,100,0,,State,State,State,row3.State,Y
+Load_Employee_Delta,11,Country,Country,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,100,0,,Country,Country,Country,row3.Country,Y
+Load_Employee_Delta,12,PostalCode,PostalCode,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,50,0,,Postal Code,PostalCode,PostalCode,row3.PostalCode,Y
+Load_Employee_Delta,13,Phone,Phone,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,50,0,,Phone,Phone,Phone,row3.Phone,Y
+Load_Employee_Delta,14,Fax,Fax,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,50,0,,Fax,Fax,Fax,row3.Fax,Y
+Load_Employee_Delta,15,Email,Email,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,true,,255,0,,Email,Email,Email,row3.Email,Y
+Load_Artist_Table,1,ArtistId,ArtistId,Y,N,N,,,KEY,id_Integer,id_Integer,INTEGER,false,,10,0,,ArtistId Primary Key,ArtistId,ArtistId,row2.ArtistId,Y
+Load_Artist_Table,2,Name,Name,N,Y,N,,,COMPARE,id_String,id_String,NVARCHAR,false,,200,0,,Name Title,Name,Name,row2.Name,Y

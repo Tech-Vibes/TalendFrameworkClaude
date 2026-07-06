@@ -1,0 +1,3 @@
+{ "job": "Load_JDBC_Invoice", "preset": "db_to_file", "enabled": true,
+  "from": { "connection": "chinook_jdbc", "table": "Invoice" },
+  "to":   { "path": "context.outDir+\"/jdbc_Invoice.csv\"" } }

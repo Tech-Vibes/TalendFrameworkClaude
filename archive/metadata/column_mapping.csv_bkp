@@ -1,0 +1,36 @@
+job_name,column_order,column_name,db_column_name,key_flag,compare_flag,lookup_flag,lookup_name,lookup_column,delta_role,talend_type,db_type,nullable,date_pattern,length,precision,default_value,comment,target_column,target_db_column,transform_expr,active_flag
+Load_Employee_Delta,1,EMP_ID,EMP_ID,Y,N,N,,,KEY,id_Integer,NUMBER,false,,10,0,,Employee Key,EMP_ID,EMP_ID,row1.EMP_ID,Y
+Load_Employee_Delta,2,FIRST_NAME,FIRST_NAME,N,Y,N,,,COMPARE,id_String,VARCHAR2,true,,100,0,,First Name,FIRST_NAME,FIRST_NAME,StringHandling.TRIM(row1.FIRST_NAME),Y
+Load_Employee_Delta,3,LAST_NAME,LAST_NAME,N,Y,N,,,COMPARE,id_String,VARCHAR2,true,,100,0,,Last Name,LAST_NAME,LAST_NAME,StringHandling.TRIM(row1.LAST_NAME),Y
+Load_Employee_Delta,4,EMAIL,EMAIL,N,Y,N,,,COMPARE,id_String,VARCHAR2,true,,200,0,,Email,EMAIL,EMAIL,StringHandling.LOWERCASE(row1.EMAIL),Y
+Load_Employee_Delta,5,PHONE,PHONE,N,Y,N,,,COMPARE,id_String,VARCHAR2,true,,50,0,,Phone,PHONE,PHONE,row1.PHONE,Y
+Load_Employee_Delta,6,DEPT_ID,DEPT_ID,N,Y,N,,,COMPARE,id_Integer,NUMBER,true,,10,0,,Department,DEPT_ID,DEPT_ID,row1.DEPT_ID,Y
+Load_Employee_Delta,7,HASH_VALUE,HASH_VALUE,N,N,Y,targetLookup,HASH_VALUE,LOOKUP,id_String,VARCHAR2,true,,64,0,,Target Hash,HASH_VALUE,HASH_VALUE,row2.HASH_VALUE,Y
+Load_Employee_Delta,8,CHANGE_FLAG,CHANGE_FLAG,N,N,N,,,AUDIT,id_String,VARCHAR2,true,,20,0,,Change Type,CHANGE_FLAG,CHANGE_FLAG,Var.change_flag,Y
+Load_Employee_Delta,9,LOAD_DT,LOAD_DT,N,N,N,,,AUDIT,id_Date,TIMESTAMP,true,yyyy-MM-dd HH:mm:ss,30,0,,Load Date,LOAD_DT,LOAD_DT,TalendDate.getCurrentDate(),Y
+Load_Customer_Delta,1,CUSTOMER_ID,CUSTOMER_ID,Y,N,N,,,KEY,id_Long,BIGINT,false,,19,0,,Customer Key,CUSTOMER_ID,CUSTOMER_ID,row1.CUSTOMER_ID,Y
+Load_Customer_Delta,2,FIRST_NAME,FIRST_NAME,N,Y,N,,,COMPARE,id_String,NVARCHAR,true,,100,0,,First Name,FIRST_NAME,FIRST_NAME,row1.FIRST_NAME,Y
+Load_Customer_Delta,3,LAST_NAME,LAST_NAME,N,Y,N,,,COMPARE,id_String,NVARCHAR,true,,100,0,,Last Name,LAST_NAME,LAST_NAME,row1.LAST_NAME,Y
+Load_Customer_Delta,4,EMAIL,EMAIL,N,Y,N,,,COMPARE,id_String,NVARCHAR,true,,200,0,,Email,EMAIL,EMAIL,StringHandling.LOWERCASE(row1.EMAIL),Y
+Load_Customer_Delta,5,HASH_VALUE,HASH_VALUE,N,N,Y,targetLookup,HASH_VALUE,LOOKUP,id_String,VARCHAR,true,,64,0,,Target Hash,HASH_VALUE,HASH_VALUE,row2.HASH_VALUE,Y
+Load_Customer_Delta,6,CHANGE_FLAG,CHANGE_FLAG,N,N,N,,,AUDIT,id_String,VARCHAR,true,,20,0,,Change Type,CHANGE_FLAG,CHANGE_FLAG,Var.change_flag,Y
+Load_Order_Delta,1,ORDER_ID,ORDER_ID,Y,N,N,,,KEY,id_Long,BIGINT,false,,19,0,,Order Key,ORDER_ID,ORDER_ID,row1.ORDER_ID,Y
+Load_Order_Delta,2,CUSTOMER_ID,CUSTOMER_ID,N,Y,N,,,COMPARE,id_Long,BIGINT,false,,19,0,,Customer Key,CUSTOMER_ID,CUSTOMER_ID,row1.CUSTOMER_ID,Y
+Load_Order_Delta,3,ORDER_AMOUNT,ORDER_AMOUNT,N,Y,N,,,COMPARE,id_BigDecimal,DECIMAL,true,,18,2,0,Order Amount,ORDER_AMOUNT,ORDER_AMOUNT,row1.ORDER_AMOUNT,Y
+Load_Order_Delta,4,ORDER_STATUS,ORDER_STATUS,N,Y,N,,,COMPARE,id_String,NVARCHAR,true,,30,0,,Order Status,ORDER_STATUS,ORDER_STATUS,row1.ORDER_STATUS,Y
+Load_Order_Delta,5,HASH_VALUE,HASH_VALUE,N,N,Y,targetLookup,HASH_VALUE,LOOKUP,id_String,VARCHAR,true,,64,0,,Target Hash,HASH_VALUE,HASH_VALUE,row2.HASH_VALUE,Y
+Load_Order_Delta,6,CHANGE_FLAG,CHANGE_FLAG,N,N,N,,,AUDIT,id_String,VARCHAR,true,,20,0,,Change Type,CHANGE_FLAG,CHANGE_FLAG,Var.change_flag,Y
+Load_Employee_Full,1,EMP_ID,EMP_ID,Y,N,N,,,KEY,id_Integer,NUMBER,false,,10,0,,Employee Id,EMP_ID,EMP_ID,row1.EMP_ID,Y
+Load_Employee_Full,2,FIRST_NAME,FIRST_NAME,N,N,N,,,DATA,id_String,VARCHAR2,true,,100,0,,First Name,FIRST_NAME,FIRST_NAME,row1.FIRST_NAME,Y
+Load_Employee_Full,3,LAST_NAME,LAST_NAME,N,N,N,,,DATA,id_String,VARCHAR2,true,,100,0,,Last Name,LAST_NAME,LAST_NAME,row1.LAST_NAME,Y
+Load_Employee_Full,4,EMAIL,EMAIL,N,N,N,,,DATA,id_String,VARCHAR2,true,,200,0,,Email,EMAIL,EMAIL,StringHandling.LOWERCASE(row1.EMAIL),Y
+Load_Employee_Full,5,CREATED_DATE,CREATED_DATE,N,N,N,,,DATA,id_Date,DATE,true,yyyy-MM-dd,20,0,,Created Date,CREATED_DATE,CREATED_DATE,row1.CREATED_DATE,Y
+Load_Department_Full,1,DEPT_ID,DEPT_ID,Y,N,N,,,KEY,id_Integer,NUMBER,false,,10,0,,Department Id,DEPT_ID,DEPT_ID,row1.DEPT_ID,Y
+Load_Department_Full,2,DEPT_NAME,DEPT_NAME,N,N,N,,,DATA,id_String,VARCHAR2,true,,100,0,,Department Name,DEPT_NAME,DEPT_NAME,row1.DEPT_NAME,Y
+Load_Department_Full,3,LOCATION_ID,LOCATION_ID,N,N,N,,,DATA,id_Integer,NUMBER,true,,10,0,,Location Id,LOCATION_ID,LOCATION_ID,row1.LOCATION_ID,Y
+Load_Department_Full,4,ACTIVE_FLAG,ACTIVE_FLAG,N,N,N,,,DATA,id_String,CHAR,true,,1,0,,Active Flag,ACTIVE_FLAG,ACTIVE_FLAG,row1.ACTIVE_FLAG,Y
+Load_Product_File,1,PRODUCT_ID,PRODUCT_ID,Y,N,N,,,KEY,id_Integer,NUMBER,false,,10,0,,Product Id,PRODUCT_ID,PRODUCT_ID,row1.PRODUCT_ID,Y
+Load_Product_File,2,PRODUCT_NAME,PRODUCT_NAME,N,N,N,,,DATA,id_String,VARCHAR,true,,200,0,,Product Name,PRODUCT_NAME,PRODUCT_NAME,row1.PRODUCT_NAME,Y
+Load_Product_File,3,CATEGORY,CATEGORY,N,N,N,,,DATA,id_String,VARCHAR,true,,100,0,,Category,CATEGORY,CATEGORY,row1.CATEGORY,Y
+Load_Product_File,4,PRICE,PRICE,N,N,N,,,DATA,id_BigDecimal,DECIMAL,true,,18,2,0,Price,PRICE,PRICE,row1.PRICE,Y
+Load_Product_File,5,ACTIVE_FLAG,ACTIVE_FLAG,N,N,N,,,DATA,id_String,VARCHAR,true,,1,0,,Active Flag,ACTIVE_FLAG,ACTIVE_FLAG,row1.ACTIVE_FLAG,Y

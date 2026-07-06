@@ -1,0 +1,5 @@
+job_name,version,template_name,source,target,load_type,source_type,target_type,query_generation_mode,source_query
+Load_Employee_Dynamic,0.1,V_FileFullLoad,,,FULL,FILE,FILE,AUTO,
+Load_Product_File,0.1,V_FileFullLoad,test_data_01.csv,test_data_01_out.csv,FULL,FILE,FILE,AUTO,
+Load_Album_Table,0.1,V_DBtoFileFullLoad,Album,Album,FULL,DB,FILE,CUSTOM,"SELECT AlbumId, Title, ArtistId FROM Album where ArtistId =1"
+Load_Employee_Delta,0.1,V_FileDeltaLoad,Employee,Employee,DELTA,FILE,FILE,AUTO,

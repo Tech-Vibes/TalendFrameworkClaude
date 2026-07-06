@@ -1,0 +1,6 @@
+CustomerId,FirstName,LastName,Email,Balance,IsActive
+1,Jane,Doe,jane@x.com,1050.50,true
+2,John,Roe,john@x.com,42.00,false
+3,Amy,Poe,amy@x.com,300.00,true
+4,Bob,Loe,bob@x.com,0.00,false
+5,Sue,Moe,sue@x.com,99.99,true

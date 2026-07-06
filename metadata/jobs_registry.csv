@@ -1,0 +1,3 @@
+job,preset,enabled,from_connection,from_table,from_path,from_query_mode,from_custom_sql,to_connection,to_table,to_path,to_bucket,to_prefix,to_data_action,to_table_action,reconcile,max_rejects,commit_every,batch_size,row_limit
+Copy_Genre,db_to_db,y,sqlite,Genre,,AUTO,,sqlite,Genre_copy,,,,INSERT,CREATE,y,0,5000,1000,
+Track_to_S3,db_to_parquet_s3,n,sqlite,Track,,AUTO,,,,,my-lake,raw/track,,,y,0,,,1000

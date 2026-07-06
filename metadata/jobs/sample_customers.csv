@@ -1,0 +1,3 @@
+CustomerId,FirstName,LastName,Email,Balance,IsActive
+1,Jane,Doe,jane@x.com,1050.50,true
+2,John,Roe,john@x.com,42.00,false

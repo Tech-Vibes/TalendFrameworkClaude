@@ -1,0 +1,10 @@
+{
+  "studio_install": "C:/TOS_DI-V8.0.120250226/Talend-Studio-20250226_1030-V8.0.1",
+  "workspace_project": "TalendCloud-908685576/TALENDCLOUD",
+  "deploy_subfolder": "demo",
+
+  "_context_note": "Context property files are owned externally (admin maintains connections, developer maintains runtime). Point the framework at them with context_dir for all three together, OR per-file overrides (connections_context_file / runtime_context_file / context_file). Relative paths resolve against the framework root. The TALEND_CONTEXT_DIR env var overrides context_dir.",
+  "context_dir": "metadata",
+  "connections_context_file": "//share/admin/connections_context.properties",
+  "runtime_context_file": "D:/dev/runtime_context.properties"
+}

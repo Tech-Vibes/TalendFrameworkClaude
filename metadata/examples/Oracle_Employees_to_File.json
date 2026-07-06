@@ -1,0 +1,66 @@
+{
+  "job_name": "Oracle_Employees_to_File",
+  "version": "0.1",
+  "repository_path": "demo",
+  "components": [
+    {
+      "type": "tOracleInput",
+      "role": "SOURCE",
+      "name": "tOracleInput_1",
+      "settings": {
+        "CONNECTION_TYPE": "ORACLE_SERVICE_NAME",
+        "HOST": "context.oracle_hr_host",
+        "PORT": "context.oracle_hr_port",
+        "LOCAL_SERVICE_NAME": "context.oracle_hr_service",
+        "USER": "context.oracle_hr_user",
+        "PASS": "context.oracle_hr_pass",
+        "SCHEMA_DB": "\"HR\"",
+        "TABLE": "\"EMPLOYEES\"",
+        "QUERY": "\"SELECT EMPLOYEE_ID, FIRST_NAME, LAST_NAME, EMAIL, PHONE_NUMBER, HIRE_DATE, JOB_ID, SALARY, COMMISSION_PCT, DEPARTMENT_ID FROM HR.EMPLOYEES WHERE DEPARTMENT_ID IS NOT NULL ORDER BY EMPLOYEE_ID\""
+      }
+    },
+    {
+      "type": "tMap",
+      "role": "TRANSFORM",
+      "name": "tMap_1"
+    },
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_1",
+      "settings": {
+        "FILENAME": "context.outDir+\"/employees_enriched.csv\"",
+        "FIELDSEPARATOR": "\",\"",
+        "INCLUDEHEADER": "true"
+      }
+    }
+  ],
+  "source_schema": [
+    {"name": "EMPLOYEE_ID",    "type": "integer", "length": 10,  "key": true,  "nullable": false},
+    {"name": "FIRST_NAME",     "type": "string",  "length": 50},
+    {"name": "LAST_NAME",      "type": "string",  "length": 50},
+    {"name": "EMAIL",          "type": "string",  "length": 100},
+    {"name": "PHONE_NUMBER",   "type": "string",  "length": 30},
+    {"name": "HIRE_DATE",      "type": "date",    "length": 20},
+    {"name": "JOB_ID",         "type": "string",  "length": 20},
+    {"name": "SALARY",         "type": "double",  "length": 12, "precision": 2},
+    {"name": "COMMISSION_PCT", "type": "double",  "length": 6,  "precision": 2},
+    {"name": "DEPARTMENT_ID",  "type": "integer", "length": 10}
+  ],
+  "output_schema": [
+    {"name": "EMPLOYEE_ID",    "type": "integer", "length": 10,  "key": true, "nullable": false, "expression": "row1.EMPLOYEE_ID"},
+    {"name": "FULL_NAME",      "type": "string",  "length": 101, "expression": "row1.FIRST_NAME + \" \" + row1.LAST_NAME"},
+    {"name": "EMAIL",          "type": "string",  "length": 100, "expression": "row1.EMAIL == null ? null : row1.EMAIL.toLowerCase()"},
+    {"name": "PHONE_NUMBER",   "type": "string",  "length": 30,  "expression": "row1.PHONE_NUMBER"},
+    {"name": "HIRE_DATE",      "type": "date",    "length": 20,  "expression": "row1.HIRE_DATE"},
+    {"name": "JOB_ID",         "type": "string",  "length": 20,  "expression": "row1.JOB_ID"},
+    {"name": "ANNUAL_SALARY",  "type": "double",  "length": 14, "precision": 2, "expression": "row1.SALARY * 12"},
+    {"name": "COMMISSION_PCT", "type": "double",  "length": 6,  "precision": 2, "expression": "row1.COMMISSION_PCT"},
+    {"name": "DEPARTMENT_ID",  "type": "integer", "length": 10,  "expression": "row1.DEPARTMENT_ID"},
+    {"name": "LOAD_TS",        "type": "date",    "length": 20,  "expression": "TalendDate.getCurrentDate()"}
+  ],
+  "options": {
+    "reconcile": { "enabled": true, "max_rejects": 0 },
+    "runtime":   { "rowLimit": 0, "jvm_xmx": "2g", "logLevel": "INFO" }
+  }
+}

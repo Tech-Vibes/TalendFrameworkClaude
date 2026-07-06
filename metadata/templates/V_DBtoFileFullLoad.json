@@ -1,0 +1,4 @@
+{ "desc": "DB (SQLite) -> delimited file, full load, house wrapper.",
+  "schema_swap": true,
+  "supports": { "source": "db", "target": "file" },
+  "note": "Pass-through (no tMap), so schema-swap adapts it to any table's columns." }

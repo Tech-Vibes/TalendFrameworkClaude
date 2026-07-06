@@ -1,0 +1,5 @@
+job,preset,enabled,from,to,options,type
+Copy_Genre,db_to_db,y,"{""connection"": ""sqlite"", ""table"": ""Genre"", ""query_mode"": ""AUTO""}","{""connection"": ""sqlite"", ""table"": ""Genre_copy"", ""data_action"": ""INSERT"", ""table_action"": ""CREATE""}","reconcile,runtime",preset
+Load_Album_to_CSV,db_to_file,y,"{""connection"": ""sqlite"", ""table"": ""Album""}","{""path"": ""context.outDir+\""/album.csv\""""}",,preset
+Load_BigInvoices,db_to_file,y,"{""connection"": ""sqlite"", ""table"": ""Invoice"", ""query_mode"": ""CUSTOM"", ""custom_sql"": ""SELECT * FROM Invoice WHERE Total > 5""}","{""path"": ""context.outDir+\""/big_invoices.csv\""""}",reconcile,preset
+Track_to_S3,db_to_parquet_s3,n,"{""connection"": ""sqlite"", ""table"": ""Track"", ""query_mode"": ""AUTO""}","{""bucket"": ""my-lake"", ""prefix"": ""raw/track""}","reconcile,runtime",preset

@@ -1,0 +1,3 @@
+{ "job": "Customer_FromTemplate", "template": "V_DBtoFileFullLoad",
+  "from": { "connection": "sqlite", "table": "Customer" },
+  "to":   { "path": "context.outDir+\"/customer.csv\"" } }

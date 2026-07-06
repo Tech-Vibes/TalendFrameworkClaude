@@ -1,0 +1,5 @@
+{ "desc": "db -> db over JDBC (tacokit JDBCInput -> JDBCOutput), house wrapper.",
+  "schema_swap": true,
+  "supports": { "source": "jdbc", "target": "jdbc" },
+  "substitutes": ["from.connection", "from.table", "from.custom_sql", "to.table"],
+  "note": "Pass-through; schema-swap adapts to any table. to.table sets the output table." }

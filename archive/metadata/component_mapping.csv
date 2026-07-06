@@ -1,0 +1,12 @@
+job_name,component_role,component_name,component_type,schema_role,flow_name,source_name,target_name,query_mode,query_text,join_type,main_key,lookup_key,active_flag
+Load_Employee_Dynamic,MAIN_SOURCE,tFileInputDelimited_2,FILE_INPUT,SOURCE,row2,,,AUTO,,,,,Y
+Load_Employee_Dynamic,FILE_OUTPUT,tFileOutputDelimited_1,FILE_OUTPUT,TARGET,row2,,,AUTO,,,,,Y
+Load_Product_File,MAIN_SOURCE,tFileInputDelimited_2,FILE_INPUT,SOURCE,row2,,,AUTO,,,,,Y
+Load_Product_File,FILE_OUTPUT,tFileOutputDelimited_1,FILE_OUTPUT,TARGET,row2,,,AUTO,,,,,Y
+Load_Album_Table,MAIN_SOURCE,tDBInput_1,DB_INPUT,SOURCE,row2,,,CUSTOM,"SELECT AlbumId, Title, ArtistId FROM Album where ArtistId =1",,,,Y
+Load_Album_Table,FILE_OUTPUT,tFileOutputDelimited_1,FILE_OUTPUT,TARGET,row2,,,AUTO,,,,,Y
+Load_Employee_Delta,MAIN_SOURCE,tFileInputDelimited_2,FILE_INPUT,SOURCE,row3,EMPLOYEE_DELTA.csv,,AUTO,,,,,Y
+Load_Employee_Delta,TARGET_LOOKUP,tFileInputDelimited_4,FILE_LOOKUP,LOOKUP,row2,EMPLOYEE_TGT.csv,,AUTO,,INNER_JOIN,EmployeeId,EmployeeId,Y
+Load_Employee_Delta,INSERT_OUTPUT,tFileOutputDelimited_1,FILE_OUTPUT,TARGET,Out,,EMPLOYEE_TGT.csv,AUTO,,,,,Y
+Load_Artist_Table,MAIN_SOURCE,tDBInput_1,DB_INPUT,SOURCE,row2,,,CUSTOM,"SELECT ArtistId, Name FROM Artist",,,,Y
+Load_Artist_Table,FILE_OUTPUT,tFileOutputDelimited_1,FILE_OUTPUT,TARGET,row2,,,AUTO,,,,,Y

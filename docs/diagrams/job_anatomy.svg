@@ -1,0 +1,51 @@
+<svg width="100%" viewBox="0 0 680 350" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Anatomy of a generated Talend job at runtime</title>
+<desc>Three phases run in order: prejob loads context.properties and stamps begin stats; the generated data flow reads a source, optionally transforms via tMap/lookups, and writes the target; on success End_Stats computes counts and duration, the S3 push runs, and a reconciliation gate fails the job with a non-zero exit if rejects exceed the threshold.</desc>
+<style>
+  .h{font:600 13px system-ui,sans-serif;fill:#222}
+  .t{font:500 11.5px system-ui,sans-serif;fill:#1f2937}
+  .s{font:10px system-ui,sans-serif;fill:#5b6573}
+  .lane{fill:none;stroke:#cfd6df;stroke-width:1}
+  .cap{font:600 11px system-ui,sans-serif;fill:#54607a}
+  .blue{fill:#dde8fb;stroke:#a3c0ea}
+  .green{fill:#daefe0;stroke:#9bd0ab}
+  .amber{fill:#fbeed1;stroke:#e5c987}
+  .red{fill:#f7dcdc;stroke:#e3a8a8}
+</style>
+<text x="40" y="30" class="h">What a generated job does, end to end</text>
+<rect x="40" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="125" y="78" text-anchor="middle" class="cap">1 · PREJOB</text>
+<rect x="55" y="98" width="140" height="48" rx="7" class="amber"/>
+<text x="125" y="118" text-anchor="middle" class="t">Load context</text>
+<text x="125" y="134" text-anchor="middle" class="s">tContextLoad</text>
+<rect x="55" y="162" width="140" height="48" rx="7" class="amber"/>
+<text x="125" y="182" text-anchor="middle" class="t">Begin stats</text>
+<text x="125" y="198" text-anchor="middle" class="s">JobName, start, init</text>
+<rect x="255" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="340" y="78" text-anchor="middle" class="cap">2 · DATA FLOW (generated)</text>
+<rect x="270" y="92" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="112" text-anchor="middle" class="t">Source</text>
+<text x="340" y="127" text-anchor="middle" class="s">file / DB · schema fetched</text>
+<rect x="270" y="148" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="168" text-anchor="middle" class="t">tMap / lookups</text>
+<text x="340" y="183" text-anchor="middle" class="s">map · join · filter</text>
+<rect x="270" y="204" width="140" height="44" rx="7" class="blue"/>
+<text x="340" y="224" text-anchor="middle" class="t">Target</text>
+<text x="340" y="239" text-anchor="middle" class="s">Parquet / file / DB</text>
+<rect x="470" y="56" width="170" height="252" rx="10" class="lane"/>
+<text x="555" y="78" text-anchor="middle" class="cap">3 · ON SUCCESS</text>
+<rect x="485" y="92" width="140" height="44" rx="7" class="green"/>
+<text x="555" y="112" text-anchor="middle" class="t">End stats</text>
+<text x="555" y="127" text-anchor="middle" class="s">src/tgt/reject · duration</text>
+<rect x="485" y="148" width="140" height="44" rx="7" class="green"/>
+<text x="555" y="168" text-anchor="middle" class="t">S3 push</text>
+<text x="555" y="183" text-anchor="middle" class="s">aws s3 cp (only if ok)</text>
+<rect x="485" y="204" width="140" height="44" rx="7" class="red"/>
+<text x="555" y="224" text-anchor="middle" class="t">Reconcile gate</text>
+<text x="555" y="239" text-anchor="middle" class="s">reject &gt; max → tDie</text>
+<defs><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7a8aa0"/></marker></defs>
+<line x1="210" y1="180" x2="252" y2="150" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#b)"/>
+<line x1="425" y1="150" x2="467" y2="120" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="40" y="332" class="s">Constant in every job (house wrapper): prejob, stats, joblets — only NB_LINE refs change.</text>
+<text x="490" y="332" class="s" fill="#b05555">red = fails job (non-zero exit)</text>
+</svg>

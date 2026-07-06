@@ -1,0 +1,3 @@
+{ "job": "Album_FromV_Template", "template": "V_DBtoFileFullLoad",
+  "from": { "table": "Album" },
+  "to":   { "path": "context.outDir+\"/album_from_template.csv\"" } }

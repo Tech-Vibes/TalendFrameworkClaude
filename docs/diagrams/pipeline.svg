@@ -1,0 +1,55 @@
+<svg width="100%" viewBox="0 0 680 360" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>How TalendFramework links to Talend jobs</title>
+<desc>Left-to-right pipeline: developer config and runtime values feed the Python framework (catalog, generator, deploy), which emits .item/.properties (the seam) that Talend loads into its workspace, builds, and runs on Autosys or TAC.</desc>
+<style>
+  .h{font:600 13px system-ui,sans-serif;fill:#222}
+  .t{font:500 11.5px system-ui,sans-serif;fill:#1f2937}
+  .s{font:10px system-ui,sans-serif;fill:#5b6573}
+  .lane{fill:none;stroke:#cfd6df;stroke-width:1}
+  .cap{font:600 11px system-ui,sans-serif;fill:#54607a}
+  .gray{fill:#e9edf2;stroke:#c2cad6}
+  .blue{fill:#dde8fb;stroke:#a3c0ea}
+  .green{fill:#daefe0;stroke:#9bd0ab}
+</style>
+<text x="40" y="30" class="h">From config to a running Talend job</text>
+<rect x="40" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="125" y="78" text-anchor="middle" class="cap">DEVELOPER · config</text>
+<rect x="55" y="92" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="114" text-anchor="middle" class="t">Job config</text>
+<text x="125" y="129" text-anchor="middle" class="s">metadata/jobs/*.json</text>
+<rect x="55" y="150" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="172" text-anchor="middle" class="t">DB connections</text>
+<text x="125" y="187" text-anchor="middle" class="s">db_connections.json</text>
+<rect x="55" y="208" width="140" height="46" rx="7" class="gray"/>
+<text x="125" y="230" text-anchor="middle" class="t">context.properties</text>
+<text x="125" y="245" text-anchor="middle" class="s">runtime values</text>
+<rect x="255" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="340" y="78" text-anchor="middle" class="cap">FRAMEWORK · Python</text>
+<rect x="270" y="92" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="114" text-anchor="middle" class="t">Component catalog</text>
+<text x="340" y="129" text-anchor="middle" class="s">from Talend install</text>
+<rect x="270" y="150" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="172" text-anchor="middle" class="t">Generate + build</text>
+<text x="340" y="187" text-anchor="middle" class="s">job_builder</text>
+<rect x="270" y="208" width="140" height="46" rx="7" class="blue"/>
+<text x="340" y="230" text-anchor="middle" class="t">Deploy</text>
+<text x="340" y="245" text-anchor="middle" class="s">to workspace</text>
+<rect x="470" y="56" width="170" height="250" rx="10" class="lane"/>
+<text x="555" y="78" text-anchor="middle" class="cap">TALEND · runtime</text>
+<rect x="485" y="92" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="114" text-anchor="middle" class="t">Workspace /demo</text>
+<text x="555" y="129" text-anchor="middle" class="s">Studio repository</text>
+<rect x="485" y="150" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="172" text-anchor="middle" class="t">Build Job</text>
+<text x="555" y="187" text-anchor="middle" class="s">standalone artifact</text>
+<rect x="485" y="208" width="140" height="46" rx="7" class="green"/>
+<text x="555" y="230" text-anchor="middle" class="t">Run</text>
+<text x="555" y="245" text-anchor="middle" class="s">Autosys / TAC</text>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#7a8aa0"/></marker></defs>
+<line x1="210" y1="173" x2="252" y2="173" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="425" y1="173" x2="467" y2="173" stroke="#7a8aa0" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="446" y="148" text-anchor="middle" class="s" fill="#5566aa">the seam</text>
+<text x="446" y="160" text-anchor="middle" class="s" fill="#5566aa">.item / .properties</text>
+<path d="M125 254 L125 330 L555 330 L555 256" fill="none" stroke="#8aa07a" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="340" y="346" text-anchor="middle" class="s">context.properties loaded at run time (overridable: --context_param / JVM env)</text>
+</svg>

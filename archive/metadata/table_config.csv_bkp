@@ -1,0 +1,7 @@
+job_name,version,source,target,load_type,source_type,target_type,source_component,target_component,query_generation_mode,source_query
+#Load_Employee,0.1,EMPLOYEE,EMPLOYEE_TGT,FULL,AUTO,
+#Load_Department,0.1,DEPARTMENT,DEPARTMENT_TGT,FULL,AUTO,
+#Load_Employee_Dept,0.1,EMPLOYEE,EMP_DEPT_TGT,FULL,CUSTOM,"SELECT E.ID,E.NAME,D.DEPT_NAME FROM EMPLOYEE E LEFT JOIN DEPARTMENT D ON E.DEPT_ID=D.DEPT_ID"
+#Load_Customer,0.1,CUSTOMER,CUSTOMER_TGT,FULL,AUTO,
+#Load_Order,0.1,ORDER,ORDER_TGT,FULL,AUTO,
+Load_Generic_Dynamic,0.1,Load_Generic_Dynamic,Load_Generic_Dynamic_TGT,FULL,FILE,FILE,tFileInputDelimited_1,tFileOutputDelimited_1,AUTO,

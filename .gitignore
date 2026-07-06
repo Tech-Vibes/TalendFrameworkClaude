@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- Virtualenv ---
+venv/
+.venv/
+
+# --- Tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Framework outputs (regenerable; not source) ---
+generated/
+logs/
+
+# --- Secrets & environment-specific config (commit the *.example instead) ---
+metadata/db_connections.json
+metadata/db_connections.*.json
+metadata/env/*.json
+!metadata/env/*.json.example
+metadata/connections_context.properties
+metadata/runtime_context.properties
+metadata/context.properties
+
+# --- Large generated catalog (rebuild with extract_components.py) ---
+metadata/component_catalog.json
+metadata/component_index.csv
+
+# --- OS noise ---
+Thumbs.db
+.DS_Store

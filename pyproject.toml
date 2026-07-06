@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talend-job-generator"
+version = "1.0.0"
+description = "Config-driven generator for Talend Standard jobs (.item/.properties) from a component catalog."
+readme = "GENERIC_FRAMEWORK_README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "lxml>=6,<7",
+    "SQLAlchemy>=2,<3",
+    "pandas>=2",
+]
+
+[project.optional-dependencies]
+docs = ["xhtml2pdf", "svglib", "pypdf", "reportlab", "pillow"]
+mysql = ["PyMySQL"]
+oracle = ["oracledb"]
+postgres = ["psycopg2-binary"]
+mssql = ["pyodbc"]
+jdbc = ["jaydebeapi"]   # introspect any DB via a JDBC driver jar (needs Java)
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "pre-commit"]
+
+# Each script is exposed as a top-level module (they import each other by bare
+# name), so an editable install keeps every cross-import working.
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+packages = ["tjbuild"]
+py-modules = [
+    "framework_paths", "obs", "talend_job_builder", "generate_jobs_generic",
+    "deploy_jobs", "db_schema", "repo_metadata", "presets", "validate_config",
+    "new_job", "jobs_registry", "connections", "describe_component",
+    "extract_components", "build_docs", "selftest", "tck_jdbc", "template_mode",
+    "doctor",
+]
+
+# Console commands (after `pip install -e .`): stop typing venv\Scripts\python scripts\...
+[project.scripts]
+talend-gen = "generate_jobs_generic:main"
+talend-deploy = "deploy_jobs:main"
+talend-registry = "jobs_registry:main"
+talend-extract = "extract_components:main"
+talend-doctor = "doctor:main"
+talend-templates = "template_mode:main"
+talend-context = "connections:main"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+# E501: long Java/SQL string literals are fine. E702: a few intentionally compact
+# statements in the XML builder. Both are style-only; logic rules stay on.
+ignore = ["E501", "E702"]
+
+[tool.ruff.format]
+# ruff is the formatter too (black-compatible); no separate black needed.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["scripts"]
+
+[tool.coverage.run]
+source = ["scripts"]
+omit = ["scripts/build_docs.py", "scripts/extract_components.py"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["scripts"]
+ignore_missing_imports = true
+check_untyped_defs = true
+# Pragmatic: the XML-splicing core is dynamically typed; tighten module-by-module.
+disable_error_code = ["var-annotated"]

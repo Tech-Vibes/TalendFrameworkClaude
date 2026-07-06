@@ -1,0 +1,4 @@
+{ "job": "JDBC_Album_Copy", "preset": "db_to_db",
+  "from": { "connection": "chinook_jdbc", "table": "Album" },
+  "to":   { "connection": "chinook_jdbc", "table": "Album_copy_jdbc",
+            "data_action": "INSERT", "table_action": "CREATE" } }

@@ -1,0 +1,6 @@
+{
+  "job": "Sample_FromTemplate",
+  "template": "db_jdbc_to_file",
+  "from": { "connection": "chinook_jdbc", "table": "Album" },
+  "to":   { "path": "context.outDir+\"/album_from_template.csv\"" }
+}

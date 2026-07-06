@@ -1,0 +1,15 @@
+{
+  "job": "Load_Invoice",
+  "preset": "db_to_file",
+  "enabled": true,
+  "from": {
+    "connection": "sqlite",
+    "table": "Invoice",
+    "query_mode": "CUSTOM",
+    "custom_sql": "SELECT * FROM Invoice WHERE Total > 5"
+  },
+  "to": { "path": "context.outDir+\"/invoices.csv\"" },
+  "options": {
+    "reconcile": { "enabled": true, "max_rejects": 0 }
+  }
+}

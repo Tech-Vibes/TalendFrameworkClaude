@@ -1,0 +1,67 @@
+{
+  "job_name": "Load_Employee_Delta_Router",
+  "version": "0.1",
+  "repository_path": "demo",
+  "components": [
+    {
+      "type": "tFileInputDelimited",
+      "role": "SOURCE",
+      "name": "tFileInputDelimited_5",
+      "settings": {"FILENAME": "context.inDir+\"/employee_delta.csv\"", "FIELDSEPARATOR": "\",\"", "HEADER": "1"}
+    },
+    {
+      "type": "tFileInputDelimited",
+      "role": "LOOKUP",
+      "name": "tFileInputDelimited_6",
+      "settings": {"FILENAME": "context.inDir+\"/employee_existing.csv\"", "FIELDSEPARATOR": "\",\"", "HEADER": "1"},
+      "join_type": "LEFT_OUTER",
+      "join_keys": [["EmployeeId", "EmployeeId"]],
+      "schema": [
+        {"name": "EmployeeId", "type": "integer", "length": 10, "key": true, "nullable": false}
+      ]
+    },
+    {"type": "tMap", "role": "TRANSFORM", "name": "tMap_1"},
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_5",
+      "output": "inserts",
+      "settings": {"FILENAME": "context.outDir+\"/employee_inserts.csv\"", "FIELDSEPARATOR": "\",\"", "INCLUDEHEADER": "true"}
+    },
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_6",
+      "output": "updates",
+      "settings": {"FILENAME": "context.outDir+\"/employee_updates.csv\"", "FIELDSEPARATOR": "\",\"", "INCLUDEHEADER": "true"}
+    }
+  ],
+  "source_schema": [
+    {"name": "EmployeeId",   "type": "integer", "length": 10, "key": true, "nullable": false},
+    {"name": "FirstName",    "type": "string",  "length": 100},
+    {"name": "LastName",     "type": "string",  "length": 100},
+    {"name": "DepartmentId", "type": "integer", "length": 10}
+  ],
+  "outputs": [
+    {
+      "name": "inserts",
+      "filter": "row2.EmployeeId == null",
+      "columns": [
+        {"name": "EmployeeId",   "type": "integer", "length": 10, "key": true, "nullable": false, "expression": "row1.EmployeeId"},
+        {"name": "FirstName",    "type": "string",  "length": 100, "expression": "row1.FirstName"},
+        {"name": "LastName",     "type": "string",  "length": 100, "expression": "row1.LastName"},
+        {"name": "DepartmentId", "type": "integer", "length": 10,  "expression": "row1.DepartmentId"}
+      ]
+    },
+    {
+      "name": "updates",
+      "filter": "row2.EmployeeId != null",
+      "columns": [
+        {"name": "EmployeeId",   "type": "integer", "length": 10, "key": true, "nullable": false, "expression": "row1.EmployeeId"},
+        {"name": "FirstName",    "type": "string",  "length": 100, "expression": "row1.FirstName"},
+        {"name": "LastName",     "type": "string",  "length": 100, "expression": "row1.LastName"},
+        {"name": "DepartmentId", "type": "integer", "length": 10,  "expression": "row1.DepartmentId"}
+      ]
+    }
+  ]
+}

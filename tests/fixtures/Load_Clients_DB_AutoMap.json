@@ -1,0 +1,19 @@
+{
+  "job_name": "Load_Clients_DB_AutoMap",
+  "version": "0.1",
+  "repository_path": "demo",
+  "components": [
+    {
+      "type": "tMysqlInput",
+      "role": "SOURCE",
+      "name": "tMysqlInput_1",
+      "schema_from_db": {"connection": "mysql", "table": "clients"}
+    },
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_8",
+      "settings": {"FILENAME": "context.outDir+\"/clients_out.csv\"", "FIELDSEPARATOR": "\",\"", "INCLUDEHEADER": "true"}
+    }
+  ]
+}

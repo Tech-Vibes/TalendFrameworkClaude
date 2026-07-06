@@ -1,0 +1,7 @@
+{
+  "desc": "Certified DB (JDBC/tacokit) -> delimited file, with the full house wrapper.",
+  "supports": { "source": "jdbc", "target": "file" },
+  "substitutes": ["from.connection", "from.table", "from.custom_sql", "to.path"],
+  "requires": ["job", "template"],
+  "note": "Schema/mapping is preserved from the template (3 cols: AlbumId/Title/ArtistId). The new query must return those columns; for a different schema use the generation path (preset)."
+}

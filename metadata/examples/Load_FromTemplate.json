@@ -1,0 +1,3 @@
+{ "job": "Load_FromTemplate", "template": "db_jdbc_to_file",
+  "from": { "connection": "chinook_jdbc", "custom_sql": "SELECT AlbumId, Title, ArtistId FROM Album WHERE ArtistId < 50" },
+  "to":   { "path": "context.outDir+\"/album_subset.csv\"" } }

@@ -1,0 +1,36 @@
+{
+  "job_name": "Load_Orders_DB_to_File",
+  "version": "0.1",
+  "repository_path": "Generated",
+  "components": [
+    {
+      "type": "tMysqlInput",
+      "role": "SOURCE",
+      "name": "tMysqlInput_1",
+      "settings": {
+        "HOST": "context.db_host",
+        "PORT": "context.db_port",
+        "DBNAME": "context.db_name",
+        "USER": "context.db_user",
+        "TABLE": "\"orders\"",
+        "QUERY": "\"SELECT OrderId, CustomerId, Amount, OrderDate FROM orders\""
+      }
+    },
+    {
+      "type": "tFileOutputDelimited",
+      "role": "TARGET",
+      "name": "tFileOutputDelimited_1",
+      "settings": {
+        "FILENAME": "context.outDir+\"/orders_out.csv\"",
+        "FIELDSEPARATOR": "\",\"",
+        "INCLUDEHEADER": "true"
+      }
+    }
+  ],
+  "schema": [
+    {"name": "OrderId",    "type": "integer", "length": 10, "key": true,  "nullable": false},
+    {"name": "CustomerId", "type": "integer", "length": 10, "nullable": false},
+    {"name": "Amount",     "type": "decimal", "length": 18, "precision": 2},
+    {"name": "OrderDate",  "type": "date",    "length": 30, "pattern": "yyyy-MM-dd HH:mm:ss"}
+  ]
+}

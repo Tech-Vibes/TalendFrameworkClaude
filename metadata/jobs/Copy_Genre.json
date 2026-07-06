@@ -1,0 +1,26 @@
+{
+  "job": "Copy_Genre",
+  "preset": "db_to_db",
+  "from": {
+    "connection": "sqlite",
+    "table": "Genre",
+    "query_mode": "AUTO"
+  },
+  "to": {
+    "connection": "sqlite",
+    "table": "Genre_copy",
+    "data_action": "INSERT",
+    "table_action": "CREATE"
+  },
+  "enabled": true,
+  "options": {
+    "reconcile": {
+      "enabled": true,
+      "max_rejects": 0
+    },
+    "runtime": {
+      "commitEvery": 5000,
+      "batchSize": 1000
+    }
+  }
+}

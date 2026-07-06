@@ -1,0 +1,7 @@
+{
+  "job": "Load_Album_to_CSV",
+  "preset": "db_to_file",
+  "enabled": true,
+  "from": { "connection": "sqlite", "table": "Album" },
+  "to":   { "path": "context.outDir+\"/album.csv\"" }
+}

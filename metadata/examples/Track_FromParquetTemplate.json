@@ -1,0 +1,2 @@
+{ "job": "Track_FromParquetTemplate", "template": "V_DBtoParquetS3_FullLoad",
+  "from": { "connection": "sqlite", "table": "Track" } }

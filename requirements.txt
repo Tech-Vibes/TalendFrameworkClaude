@@ -1,0 +1,23 @@
+# Runtime dependencies for the Talend job generator. Pinned for reproducibility.
+# Python 3.14 (see pyproject.toml for the supported range).
+#
+#   python -m venv venv
+#   venv/Scripts/python -m pip install -r requirements.txt
+#
+# Core
+lxml==6.1.1
+SQLAlchemy==2.0.51
+pandas==3.0.3
+
+# Docs (HTML -> PDF). Optional: only needed for scripts/build_docs.py.
+xhtml2pdf==0.2.17
+svglib==2.0.2
+pypdf==6.14.2
+reportlab==4.5.1
+pillow==12.2.0
+
+# DB drivers — install ONLY the one(s) you connect to (uncomment as needed):
+PyMySQL==1.2.0
+# oracledb==2.*
+# psycopg2-binary==2.*
+# pyodbc==5.*
